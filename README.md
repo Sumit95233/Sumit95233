@@ -22,6 +22,14 @@ I'm a Computer Science student at **Chandigarh University** (Class of 2027), aim
 |:---:|:---:|:---:|:---:|
 | B.E. CSE, 2027 | Data Analyst | 400+ problems solved | ML · GenAI · RAG |
 
+<table>
+<tr>
+<td width="33%" align="center" valign="top"><h3>📊 Analyze</h3>Clean data, query it with SQL and tell the story in Power BI.</td>
+<td width="33%" align="center" valign="top"><h3>🌐 Build</h3>Full stack apps with React, Node.js, Express and MongoDB.</td>
+<td width="33%" align="center" valign="top"><h3>🤖 Explore</h3>Machine learning, LLMs and Retrieval-Augmented Generation.</td>
+</tr>
+</table>
+
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:6D28D9,50:2563EB,100:06B6D4&height=3" width="100%" alt=""/>
 
 ## ⚡ Tech Stack
@@ -99,7 +107,14 @@ flowchart LR
 <div align="center">
 
 <img src="https://streak-stats.demolab.com?user=Sumit95233&theme=tokyonight&hide_border=true" alt="GitHub streak"/>
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Sumit95233&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Activity graph"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Sumit95233&theme=tokyonight" width="100%" alt="Contribution overview"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Sumit95233&theme=tokyonight" width="49%" alt="Repos per language"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Sumit95233&theme=tokyonight" width="49%" alt="GitHub stats"/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sumit95233/Sumit95233/output/snake-dark.svg"/>
+  <img src="https://raw.githubusercontent.com/Sumit95233/Sumit95233/output/snake.svg" width="100%" alt="Contribution snake"/>
+</picture>
 
 ---
 
