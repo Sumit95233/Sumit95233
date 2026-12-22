@@ -111,10 +111,7 @@ flowchart LR
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Sumit95233&theme=tokyonight" width="49%" alt="Repos per language"/>
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Sumit95233&theme=tokyonight" width="49%" alt="GitHub stats"/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sumit95233/Sumit95233/output/snake-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/Sumit95233/Sumit95233/output/snake.svg" width="100%" alt="Contribution snake"/>
-</picture>
+<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D contribution graph"/>
 
 ---
 
