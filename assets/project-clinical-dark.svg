@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="248" viewBox="0 0 584 248" role="img" aria-label="Clinical Risk AI">
+  <defs>
+    <linearGradient id="bg_cld" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070C19"/>
+      <stop offset="100%" stop-color="#0C1427"/>
+    </linearGradient>
+    <linearGradient id="top_cld" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <radialGradient id="glow_cld" cx="86%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip_cld">
+      <rect x="2" y="2" width="580" height="244" rx="18"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+      .ecg { stroke-dasharray: 260; stroke-dashoffset: 260; animation: ecgDraw 2.8s ease-in-out infinite; }
+      @keyframes ecgDraw { 0% { stroke-dashoffset: 260; opacity: 0.4; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -260; opacity: 0.4; } }
+      .pdot { animation: pd 2.1s ease-in-out infinite; }
+      @keyframes pd { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .wire { stroke-dasharray: 4 4; animation: wf 2.2s linear infinite; }
+      @keyframes wf { to { stroke-dashoffset: -16; } }
+      .ring { stroke-dasharray: 100.5; stroke-dashoffset: 0; animation: rg 2.6s ease-in-out infinite alternate; }
+      @keyframes rg { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip_cld)">
+    <rect x="2" y="2" width="580" height="244" fill="url(#bg_cld)"/>
+    <rect x="2" y="2" width="580" height="244" fill="url(#glow_cld)"/>
+    <rect x="2" y="2" width="580" height="3" fill="url(#top_cld)"/>
+  </g>
+  <rect x="2" y="2" width="580" height="244" rx="18" fill="none" stroke="#24324D" stroke-width="1.2"/>
+
+  <!-- Top pill + category tag -->
+  <rect x="26" y="22" width="173" height="22" rx="11" fill="#08202B" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="0.95"/>
+  <circle class="pdot" cx="38" cy="33" r="3.2" fill="#22D3EE"/>
+  <text class="mono" x="48" y="36.5" font-size="9.5" font-weight="700" fill="#67E8F9" letter-spacing="0.35">LIVE · VERCEL + RAILWAY</text>
+  <text class="mono" x="558" y="36.5" font-size="9.5" font-weight="600" fill="#64748B" text-anchor="end">01 / HEALTH AI</text>
+
+  <!-- Title & description -->
+  <text class="sans" x="26" y="75" font-size="25" font-weight="800" fill="#F8FAFC" letter-spacing="-0.5">Clinical Risk AI</text>
+  <text class="sans" x="26" y="96" font-size="12.6" fill="#94A3B8">Voice-first multi-disease risk prediction &amp; multimodal</text>
+  <text class="sans" x="26" y="114" font-size="12.6" fill="#94A3B8">lab report triage with family health vault in 45+ languages.</text>
+
+  <!-- Embedded bespoke visual panel -->
+  <rect x="26" y="129" width="532" height="58" rx="11" fill="#060A14" stroke="#1E293B" stroke-width="1"/>
+  <polyline points="42,158 76,158 88,150 98,166 112,138 126,174 139,154 150,158 188,158 200,151 210,164 222,140 235,172 248,158 292,158" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline class="ecg" points="42,158 76,158 88,150 98,166 112,138 126,174 139,154 150,158 188,158 200,151 210,164 222,140 235,172 248,158 292,158" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="308" y1="139" x2="308" y2="177" stroke="#1E293B" stroke-width="1"/><text class="mono" x="326" y="153" font-size="14" font-weight="800" fill="#F8FAFC">45+</text><text class="mono" x="326" y="168" font-size="8.8" fill="#64748B">LANGS</text><text class="mono" x="394" y="153" font-size="14" font-weight="800" fill="#34D399">SHAP</text><text class="mono" x="394" y="168" font-size="8.8" fill="#64748B">EXPLAIN</text><text class="mono" x="472" y="153" font-size="14" font-weight="800" fill="#22D3EE">24/7</text><text class="mono" x="472" y="168" font-size="8.8" fill="#64748B">ALWAYS-ON</text>
+
+  <!-- Divider & footer row -->
+  <line x1="26" y1="201" x2="558" y2="201" stroke="#1E293B" stroke-width="0.9"/>
+  <rect x="26.0" y="211.0" width="66.4" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="59.2" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">React 19</text><rect x="98.4" y="211.0" width="60.1" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="128.5" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">FastAPI</text><rect x="164.5" y="211.0" width="60.1" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="194.6" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">XGBoost</text><rect x="230.6" y="211.0" width="66.4" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="263.8" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">LightGBM</text><rect x="303.0" y="211.0" width="53.8" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="329.9" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">Gemini</text>
+  <text class="mono" x="558" y="225" font-size="10.8" font-weight="700" fill="#22D3EE" text-anchor="end">Launch App ↗</text>
+</svg>
