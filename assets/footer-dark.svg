@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="96" viewBox="0 0 1200 96" role="img" aria-label="Footer — Sumit Raj">
+  <defs>
+    <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#09101C"/>
+    </linearGradient>
+    <linearGradient id="fBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <radialGradient id="fGlow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="fClip">
+      <rect x="12" y="10" width="1176" height="76" rx="16"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect x="12" y="10" width="1176" height="76" fill="url(#fBg)"/>
+    <rect x="12" y="10" width="1176" height="76" fill="url(#fGlow)"/>
+    <rect x="12" y="10" width="1176" height="3" fill="url(#fBar)"/>
+  </g>
+  <rect x="12" y="10" width="1176" height="76" rx="16" fill="none" stroke="#1F2937" stroke-width="1.1"/>
+  <text class="sans" x="600" y="45" font-size="16" font-weight="600" fill="#F1F5F9" text-anchor="middle" letter-spacing="-0.1">
+    Thanks for stopping by — let's build something measurable.
+  </text>
+  <text class="mono" x="600" y="67" font-size="11.5" fill="#64748B" text-anchor="middle" letter-spacing="0.4">
+    sumit raj · chandigarh university '27 · data analytics · applied ai · full-stack
+  </text>
+</svg>
