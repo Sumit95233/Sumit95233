@@ -1,0 +1,36 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-blood-dark.svg",
+    "backgroundColor": "#080104",
+    "foregroundColor": "#FFF4F5",
+    "strongColor": "#FF1744",
+    "weakColor": "#9C6E77",
+    "radarColor": "#FF1744",
+    "growingAnimation": true,
+    "contribColors": [
+      "#230A10",
+      "#5E0B1A",
+      "#9B1028",
+      "#D91436",
+      "#FF2448"
+    ]
+  },
+  {
+    "type": "normal",
+    "fileName": "profile-blood-light.svg",
+    "backgroundColor": "#FFF8F9",
+    "foregroundColor": "#1A050A",
+    "strongColor": "#B91C1C",
+    "weakColor": "#8C5B66",
+    "radarColor": "#C8102E",
+    "growingAnimation": true,
+    "contribColors": [
+      "#F6E7EA",
+      "#F2BAC3",
+      "#E06B7E",
+      "#BE123C",
+      "#7F0D22"
+    ]
+  }
+]

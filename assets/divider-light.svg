@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="dvLine_l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C8102E" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#7F0D22" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#C8102E" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#7F0D22" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#C8102E" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .pulse { animation: dp_l 2.2s ease-in-out infinite; }
+      @keyframes dp_l { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    </style>
+  </defs>
+  <line x1="24" y1="12" x2="1176" y2="12" stroke="url(#dvLine_l)" stroke-width="1.3"/>
+  <polyline class="pulse" fill="none" stroke="#C8102E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+    points="556,12 574,12 581,7 588,17 595,3 602,21 609,7 616,16 623,12 644,12"/>
+  <polygon class="pulse" points="600,7.5 604.5,12 600,16.5 595.5,12" fill="#FFF8F9" stroke="#C2410C" stroke-width="1.2"/>
+</svg>

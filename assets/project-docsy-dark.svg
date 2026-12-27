@@ -1,58 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="584" height="248" viewBox="0 0 584 248" role="img" aria-label="Docsy">
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="252" viewBox="0 0 584 252" role="img" aria-label="Docsy">
   <defs>
     <linearGradient id="bg_dod" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070C19"/>
-      <stop offset="100%" stop-color="#0C1427"/>
+      <stop offset="0%" stop-color="#060103"/>
+      <stop offset="100%" stop-color="#140408"/>
     </linearGradient>
     <linearGradient id="top_dod" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#34D399"/>
+      <stop offset="0%" stop-color="#FF4D6D"/>
+      <stop offset="100%" stop-color="#FF6B35"/>
     </linearGradient>
-    <radialGradient id="glow_dod" cx="86%" cy="18%" r="58%">
-      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    <radialGradient id="glow_dod" cx="88%" cy="14%" r="60%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="clip_dod">
-      <rect x="2" y="2" width="580" height="244" rx="18"/>
+      <rect x="2" y="2" width="580" height="248" rx="18"/>
     </clipPath>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .ecg { stroke-dasharray: 260; stroke-dashoffset: 260; animation: ecgDraw 2.8s ease-in-out infinite; }
-      @keyframes ecgDraw { 0% { stroke-dashoffset: 260; opacity: 0.4; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -260; opacity: 0.4; } }
-      .pdot { animation: pd 2.1s ease-in-out infinite; }
-      @keyframes pd { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-      .wire { stroke-dasharray: 4 4; animation: wf 2.2s linear infinite; }
-      @keyframes wf { to { stroke-dashoffset: -16; } }
-      .ring { stroke-dasharray: 100.5; stroke-dashoffset: 0; animation: rg 2.6s ease-in-out infinite alternate; }
-      @keyframes rg { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
+      .ecg { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ecgDraw_dod 2.6s ease-in-out infinite; }
+      @keyframes ecgDraw_dod { 0% { stroke-dashoffset: 280; opacity: 0.35; } 52% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.35; } }
+      .pdot { animation: pd_dod 1.9s ease-in-out infinite; }
+      @keyframes pd_dod { 0%, 100% { opacity: 1; } 50% { opacity: 0.32; } }
+      .wire { stroke-dasharray: 4 4; animation: wf_dod 2.0s linear infinite; }
+      @keyframes wf_dod { to { stroke-dashoffset: -16; } }
+      .ring { stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: rg_dod 2.6s ease-in-out infinite alternate; }
+      @keyframes rg_dod { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
     </style>
   </defs>
 
   <g clip-path="url(#clip_dod)">
-    <rect x="2" y="2" width="580" height="244" fill="url(#bg_dod)"/>
-    <rect x="2" y="2" width="580" height="244" fill="url(#glow_dod)"/>
-    <rect x="2" y="2" width="580" height="3" fill="url(#top_dod)"/>
+    <rect x="2" y="2" width="580" height="248" fill="url(#bg_dod)"/>
+    <rect x="2" y="2" width="580" height="248" fill="url(#glow_dod)"/>
+    <rect x="2" y="2" width="580" height="3.2" fill="url(#top_dod)"/>
   </g>
-  <rect x="2" y="2" width="580" height="244" rx="18" fill="none" stroke="#24324D" stroke-width="1.2"/>
+  <rect x="2" y="2" width="580" height="248" rx="18" fill="none" stroke="#3B111C" stroke-width="1.25"/>
+  <g fill="none" stroke="#FF4D6D" stroke-width="1.6" stroke-linecap="square" opacity="0.3"><path d="M 14 22 L 14 14 L 22 14"/><path d="M 562 14 L 570 14 L 570 22"/><path d="M 14 230 L 14 238 L 22 238"/><path d="M 562 238 L 570 238 L 570 230"/></g>
 
-  <!-- Top pill + category tag -->
-  <rect x="26" y="22" width="154" height="22" rx="11" fill="#171738" stroke="#818CF8" stroke-opacity="0.45" stroke-width="0.95"/>
-  <circle class="pdot" cx="38" cy="33" r="3.2" fill="#818CF8"/>
-  <text class="mono" x="48" y="36.5" font-size="9.5" font-weight="700" fill="#C7D2FE" letter-spacing="0.35">RAG BENCHMARK · n=46</text>
-  <text class="mono" x="558" y="36.5" font-size="9.5" font-weight="600" fill="#64748B" text-anchor="end">02 / LEGAL AI</text>
+  <!-- Top pill + category index -->
+  <rect x="26" y="22" width="158" height="22" rx="11" fill="#1D050B" stroke="#FF4D6D" stroke-opacity="0.52" stroke-width="0.95"/>
+  <circle class="pdot" cx="38" cy="33" r="3.3" fill="#FF4D6D"/>
+  <text class="mono" x="48" y="36.5" font-size="9.4" font-weight="700" fill="#FFE4E6" letter-spacing="0.4">RAG BENCHMARK · n=46</text>
+  <text class="mono" x="558" y="36.5" font-size="9.5" font-weight="700" fill="#8A626A" text-anchor="end">02 / LEGAL AI</text>
 
   <!-- Title & description -->
-  <text class="sans" x="26" y="75" font-size="25" font-weight="800" fill="#F8FAFC" letter-spacing="-0.5">Docsy</text>
-  <text class="sans" x="26" y="96" font-size="12.6" fill="#94A3B8">Citation-grounded RAG for contracts, loans &amp; insurance —</text>
-  <text class="sans" x="26" y="114" font-size="12.6" fill="#94A3B8">highlights exact clauses &amp; says &quot;I don&#x27;t know&quot; on weak proof.</text>
+  <text class="sans" x="26" y="76" font-size="25.5" font-weight="800" fill="#FFF4F5" letter-spacing="-0.5">Docsy</text>
+  <text class="sans" x="26" y="97" font-size="12.5" fill="#C8A4AB">Citation-grounded RAG for contracts, loans &amp; insurance —</text>
+  <text class="sans" x="26" y="115" font-size="12.5" fill="#C8A4AB">highlights exact clauses &amp; says &quot;I don&#x27;t know&quot; on weak proof.</text>
 
-  <!-- Embedded bespoke visual panel -->
-  <rect x="26" y="129" width="532" height="58" rx="11" fill="#060A14" stroke="#1E293B" stroke-width="1"/>
-  <text class="mono" x="42" y="147" font-size="9" font-weight="600" fill="#64748B">Vector</text><rect x="92" y="140" width="166" height="7" rx="3.5" fill="#1E293B"/><rect x="92" y="140" width="152.7" height="7" rx="3.5" fill="#64748B"/><text class="mono" x="266" y="147" font-size="9.2" font-weight="700" fill="#94A3B8">0.92</text><text class="mono" x="42" y="162" font-size="9" font-weight="600" fill="#64748B">BM25</text><rect x="92" y="155" width="166" height="7" rx="3.5" fill="#1E293B"/><rect x="92" y="155" width="161" height="7" rx="3.5" fill="#22D3EE"/><text class="mono" x="266" y="162" font-size="9.2" font-weight="700" fill="#94A3B8">0.97</text><text class="mono" x="42" y="177" font-size="9" font-weight="700" fill="#F8FAFC">Hybrid</text><rect x="92" y="170" width="166" height="7" rx="3.5" fill="#1E293B"/><rect x="92" y="170" width="166" height="7" rx="3.5" fill="url(#top_dod)"/><text class="mono" x="266" y="177" font-size="9.2" font-weight="800" fill="#34D399">1.00</text><line x1="312" y1="139" x2="312" y2="177" stroke="#1E293B" stroke-width="1"/><text class="mono" x="330" y="153" font-size="14" font-weight="800" fill="#818CF8">0.93</text><text class="mono" x="330" y="168" font-size="8.8" fill="#64748B">MRR</text><text class="mono" x="398" y="153" font-size="14" font-weight="800" fill="#34D399">8/8</text><text class="mono" x="398" y="168" font-size="8.8" fill="#64748B">REFUSAL</text><text class="mono" x="470" y="153" font-size="14" font-weight="800" fill="#F8FAFC">37/38</text><text class="mono" x="470" y="168" font-size="8.8" fill="#64748B">CITED</text>
+  <!-- Embedded bespoke telemetry panel -->
+  <rect x="26" y="131" width="532" height="58" rx="11" fill="#0E0306" stroke="#2A0A12" stroke-width="1"/>
+  <text class="mono" x="42" y="149" font-size="9" font-weight="600" fill="#8A626A">Vector</text><rect x="92" y="142" width="166" height="7" rx="3.5" fill="#24080F"/><rect x="92" y="142" width="152.7" height="7" rx="3.5" fill="#8A626A"/><text class="mono" x="266" y="149" font-size="9.2" font-weight="700" fill="#C8A4AB">0.92</text><text class="mono" x="42" y="164" font-size="9" font-weight="600" fill="#8A626A">BM25</text><rect x="92" y="157" width="166" height="7" rx="3.5" fill="#24080F"/><rect x="92" y="157" width="161.0" height="7" rx="3.5" fill="#DC143C"/><text class="mono" x="266" y="164" font-size="9.2" font-weight="700" fill="#C8A4AB">0.97</text><text class="mono" x="42" y="179" font-size="9" font-weight="800" fill="#FFF4F5">Hybrid</text><rect x="92" y="172" width="166" height="7" rx="3.5" fill="#24080F"/><rect x="92" y="172" width="166" height="7" rx="3.5" fill="url(#top_dod)"/><text class="mono" x="266" y="179" font-size="9.2" font-weight="800" fill="#FF1744">1.00</text><line x1="312" y1="141" x2="312" y2="179" stroke="#2A0A12" stroke-width="1"/><text class="mono" x="330" y="155" font-size="14" font-weight="800" fill="#FF6B35">0.93</text><text class="mono" x="330" y="170" font-size="8.8" fill="#8A626A">MRR</text><text class="mono" x="398" y="155" font-size="14" font-weight="800" fill="#FF1744">8/8</text><text class="mono" x="398" y="170" font-size="8.8" fill="#8A626A">REFUSAL</text><text class="mono" x="470" y="155" font-size="14" font-weight="800" fill="#FFF4F5">37/38</text><text class="mono" x="470" y="170" font-size="8.8" fill="#8A626A">CITED</text>
 
-  <!-- Divider & footer row -->
-  <line x1="26" y1="201" x2="558" y2="201" stroke="#1E293B" stroke-width="0.9"/>
-  <rect x="26.0" y="211.0" width="53.8" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="52.9" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">Python</text><rect x="85.8" y="211.0" width="60.1" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="115.8" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">PyMuPDF</text><rect x="151.9" y="211.0" width="46.0" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="174.9" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">BM25</text><rect x="203.9" y="211.0" width="72.7" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="240.2" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">bge-small</text><rect x="282.6" y="211.0" width="72.7" height="21" rx="6" fill="#0F172A" stroke="#1E293B" stroke-width="0.9"/><text class="mono" x="318.9" y="224.8" font-size="9.6" font-weight="600" fill="#CBD5E1" text-anchor="middle">Streamlit</text>
-  <text class="mono" x="558" y="225" font-size="10.8" font-weight="700" fill="#818CF8" text-anchor="end">View Eval ↗</text>
+  <!-- Divider & footer pills -->
+  <line x1="26" y1="203" x2="558" y2="203" stroke="#2A0A12" stroke-width="0.95"/>
+  <rect x="26.0" y="213.0" width="53.6" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="52.8" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">Python</text><rect x="85.6" y="213.0" width="59.6" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="115.4" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">PyMuPDF</text><rect x="151.2" y="213.0" width="44.0" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="173.2" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">BM25</text><rect x="201.2" y="213.0" width="71.4" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="236.9" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">bge-small</text><rect x="278.6" y="213.0" width="71.4" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="314.3" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">Streamlit</text>
+  <text class="mono" x="558" y="227" font-size="10.8" font-weight="800" fill="#FF4D6D" text-anchor="end">View Eval ↗</text>
 </svg>

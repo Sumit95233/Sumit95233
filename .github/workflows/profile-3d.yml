@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - ".github/workflows/profile-3d.yml"
+      - ".github/config/profile-3d-blood.json"
 
 permissions:
   contents: write
@@ -20,9 +21,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/config/profile-3d-blood.json
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A profile-3d-contrib
-          git diff --cached --quiet || (git commit -m "Update 3D contribution graph" && git push)
+          git diff --cached --quiet || (git commit -m "Update blood-red 3D contribution graph" && git push)

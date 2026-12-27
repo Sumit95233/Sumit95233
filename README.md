@@ -1,6 +1,6 @@
 <div align="center">
 
-<!-- HERO BANNER — adaptive dark/light, animated orbital radar + CLI ticker -->
+<!-- HERO BANNER — Blood-Obsidian / Crimson Forge, adaptive dark/light -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
@@ -9,13 +9,13 @@
 
 <br/>
 
-<!-- ACTION DOCK -->
+<!-- CRIMSON ACTION DOCK -->
 <p align="center">
-  <a href="https://www.linkedin.com/in/sumit-raj-29402828b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:sumitrajslm2018@gmail.com"><img src="https://img.shields.io/badge/Email-Let's_Talk-0B1120?style=for-the-badge&logo=gmail&logoColor=22D3EE" alt="Email" /></a>
-  <a href="https://clinical-risk-ai.vercel.app"><img src="https://img.shields.io/badge/Clinical_Risk_AI-Live-0D9488?style=for-the-badge&logo=vercel&logoColor=white" alt="Clinical Risk AI Live" /></a>
-  <a href="https://serve-x-sigma.vercel.app"><img src="https://img.shields.io/badge/Serve--X-Live-4F46E5?style=for-the-badge&logo=vercel&logoColor=white" alt="Serve-X Live" /></a>
-  <a href="https://github.com/Sumit95233?tab=followers"><img src="https://img.shields.io/badge/GitHub-%40Sumit95233-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/sumit-raj-29402828b"><img src="https://img.shields.io/badge/LinkedIn-Connect-991B1B?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=110306" alt="LinkedIn" /></a>
+  <a href="mailto:sumitrajslm2018@gmail.com"><img src="https://img.shields.io/badge/Email-Let's_Talk-DC143C?style=for-the-badge&logo=gmail&logoColor=FF4D6D&labelColor=110306" alt="Email" /></a>
+  <a href="https://clinical-risk-ai.vercel.app"><img src="https://img.shields.io/badge/Clinical_Risk_AI-Live-FF1744?style=for-the-badge&logo=vercel&logoColor=white&labelColor=110306" alt="Clinical Risk AI Live" /></a>
+  <a href="https://serve-x-sigma.vercel.app"><img src="https://img.shields.io/badge/Serve--X-Live-B91C1C?style=for-the-badge&logo=vercel&logoColor=white&labelColor=110306" alt="Serve-X Live" /></a>
+  <a href="https://github.com/Sumit95233?tab=followers"><img src="https://img.shields.io/badge/GitHub-%40Sumit95233-7F0D22?style=for-the-badge&logo=github&logoColor=white&labelColor=110306" alt="GitHub" /></a>
 </p>
 
 <p align="center">
@@ -24,18 +24,23 @@
     <a href="#-rag-blueprint">RAG Blueprint</a> &nbsp;·&nbsp;
     <a href="#-tech-stack">Tech Stack</a> &nbsp;·&nbsp;
     <a href="#-live-telemetry">Live Telemetry</a> &nbsp;·&nbsp;
+    <a href="#-contribution-snake">Snake</a> &nbsp;·&nbsp;
     <a href="#-credentials">Credentials</a>
   </sub>
 </p>
 
 </div>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img src="./assets/divider-dark.svg" width="100%" alt="" />
+</picture>
 
-<h2 align="center">🚀 Flagship Builds</h2>
+<h2 align="center">🩸 Flagship Builds</h2>
 <p align="center"><sub>Click any card to launch the live app or explore the repository &amp; benchmarks.</sub></p>
 
-<!-- 2x2 BESPOKE CLICKABLE GLASSMORPHIC SHOWCASE CARDS (borderless side-by-side layout on GitHub) -->
+<!-- 2x2 BESPOKE CRIMSON GLASSMORPHIC SHOWCASE CARDS -->
 <p align="center">
   <a href="https://clinical-risk-ai.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-clinical-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-clinical-light.svg" /><img src="./assets/project-clinical-dark.svg" width="49%" alt="Clinical Risk AI — Live App" /></picture></a>
   <a href="https://github.com/Sumit95233/docsy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-docsy-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-docsy-light.svg" /><img src="./assets/project-docsy-dark.svg" width="49%" alt="Docsy — Citation-Grounded RAG" /></picture></a>
@@ -67,7 +72,11 @@
 
 </details>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img src="./assets/divider-dark.svg" width="100%" alt="" />
+</picture>
 
 <h2 align="center">🧬 RAG Blueprint</h2>
 <p align="center"><sub>How I architect zero-hallucination retrieval systems — live animated flow from <b>Docsy</b>.</sub></p>
@@ -78,9 +87,13 @@
   <img src="./assets/rag-dark.svg" width="100%" alt="Citation-Grounded RAG Pipeline Blueprint — Docsy" />
 </picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img src="./assets/divider-dark.svg" width="100%" alt="" />
+</picture>
 
-<h2 align="center">🧰 Tech Stack</h2>
+<h2 align="center">⚔️ Tech Stack</h2>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
@@ -88,7 +101,11 @@
   <img src="./assets/stack-dark.svg" width="100%" alt="Tech Stack Bento Matrix — Data Analytics, Applied AI & RAG, Full-Stack, Infra" />
 </picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img src="./assets/divider-dark.svg" width="100%" alt="" />
+</picture>
 
 <h2 align="center">📡 Live Telemetry</h2>
 
@@ -99,24 +116,45 @@
   <img src="./assets/stats-dark.svg" width="100%" alt="GitHub Telemetry — Contributions, Repos, Languages, and 52-Week Activity" />
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img src="./assets/divider-dark.svg" width="100%" alt="" />
+</picture>
+
+<h2 align="center">🐍 Contribution Snake</h2>
+<p align="center"><sub>Auto-generated daily in <b>blood-red crimson</b> from my live GitHub contribution graph.</sub></p>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sumit95233/Sumit95233/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Sumit95233/Sumit95233/output/snake.svg" />
+    <img src="https://raw.githubusercontent.com/Sumit95233/Sumit95233/output/snake-dark.svg" width="100%" alt="Blood-Red GitHub Contribution Snake Animation" />
+  </picture>
+</div>
+
 <details>
-  <summary><sub><b>🧊 Expand 3D Contribution Skyline (auto-updated daily)</b></sub></summary>
+  <summary><sub><b>🔥 Expand Blood-Red 3D Contribution Skyline (auto-updated daily)</b></sub></summary>
   <br/>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-view.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
-    <img src="./profile-3d-contrib/profile-night-view.svg" width="100%" alt="3D Contribution Skyline" />
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-blood-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-blood-light.svg" />
+    <img src="./profile-3d-contrib/profile-blood-dark.svg" width="100%" alt="Blood-Red 3D Contribution Skyline" />
   </picture>
 </details>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img src="./assets/divider-dark.svg" width="100%" alt="" />
+</picture>
 
 <h2 align="center">🏆 Credentials</h2>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Google-Data_Analytics_Professional-0284C7?style=for-the-badge&logo=google&logoColor=white" alt="Google Data Analytics Professional" />
-  <img src="https://img.shields.io/badge/Certified-SQL_for_Data_Analysis-4F46E5?style=for-the-badge&logo=postgresql&logoColor=white" alt="SQL for Data Analysis" />
-  <img src="https://img.shields.io/badge/Certified-Power_BI_Fundamentals-059669?style=for-the-badge&logo=powerbi&logoColor=white" alt="Power BI Fundamentals" />
+  <img src="https://img.shields.io/badge/Google-Data_Analytics_Professional-B91C1C?style=for-the-badge&logo=google&logoColor=white&labelColor=110306" alt="Google Data Analytics Professional" />
+  <img src="https://img.shields.io/badge/Certified-SQL_for_Data_Analysis-DC143C?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=110306" alt="SQL for Data Analysis" />
+  <img src="https://img.shields.io/badge/Certified-Power_BI_Fundamentals-7F0D22?style=for-the-badge&logo=powerbi&logoColor=FF4D6D&labelColor=110306" alt="Power BI Fundamentals" />
 </p>
 
 <p align="center">
@@ -125,7 +163,7 @@
 
 <br/>
 
-<!-- SIGNATURE HORIZON FOOTER -->
+<!-- SIGNATURE CRIMSON HORIZON FOOTER -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
