@@ -14,6 +14,7 @@
   <a href="mailto:sumitrajslm2018@gmail.com"><img src="https://img.shields.io/badge/Email-Contact_Me-D96230?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0E1016" alt="Email" /></a>
   <a href="https://www.linkedin.com/in/sumit-raj-29402828b"><img src="https://img.shields.io/badge/LinkedIn-Connect-1F2533?style=for-the-badge&logo=linkedin&logoColor=AEC3DE&labelColor=0E1016" alt="LinkedIn" /></a>
   <a href="https://clinical-risk-ai.vercel.app"><img src="https://img.shields.io/badge/Clinical_Risk_AI-Live-1F2533?style=for-the-badge&logo=vercel&logoColor=34D399&labelColor=0E1016" alt="Clinical Risk AI Live" /></a>
+  <a href="https://docsy-ivory.vercel.app"><img src="https://img.shields.io/badge/Docsy-Live-1F2533?style=for-the-badge&logo=vercel&logoColor=34D399&labelColor=0E1016" alt="Docsy Live" /></a>
   <a href="https://serve-x-sigma.vercel.app"><img src="https://img.shields.io/badge/Serve--X-Live-1F2533?style=for-the-badge&logo=vercel&logoColor=34D399&labelColor=0E1016" alt="Serve-X Live" /></a>
   <a href="https://github.com/Sumit95233?tab=followers"><img src="https://img.shields.io/badge/GitHub-%40Sumit95233-1F2533?style=for-the-badge&logo=github&logoColor=F5F6F8&labelColor=0E1016" alt="GitHub" /></a>
 </p>
@@ -40,7 +41,7 @@
 <!-- 2x2 MACHINED GLASS SHOWCASE CARDS -->
 <p align="center">
   <a href="https://clinical-risk-ai.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-clinical-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-clinical-light.svg" /><img src="./assets/project-clinical-dark.svg" width="49%" alt="Clinical Risk AI — Live App" /></picture></a>
-  <a href="https://github.com/Sumit95233/docsy"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-docsy-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-docsy-light.svg" /><img src="./assets/project-docsy-dark.svg" width="49%" alt="Docsy — Citation-Grounded RAG" /></picture></a>
+  <a href="https://docsy-ivory.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-docsy-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-docsy-light.svg" /><img src="./assets/project-docsy-dark.svg" width="49%" alt="Docsy — Live Citation-Grounded RAG" /></picture></a>
 </p>
 <p align="center">
   <a href="https://github.com/Sumit95233/cluegrid"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-cluegrid-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/project-cluegrid-light.svg" /><img src="./assets/project-cluegrid-dark.svg" width="49%" alt="ClueGrid — Multi-Modal GraphRAG Detective" /></picture></a>
@@ -51,6 +52,7 @@
   <sub>
     <a href="https://clinical-risk-ai-api-production.up.railway.app/docs">Clinical Risk AI API Docs ↗</a> &nbsp;·&nbsp;
     <a href="https://github.com/Sumit95233/clinical-risk-ai">Clinical Risk AI Source</a> &nbsp;·&nbsp;
+    <a href="https://github.com/Sumit95233/docsy">Docsy Source</a> &nbsp;·&nbsp;
     <a href="https://github.com/Sumit95233/SERVE-X">Serve-X Source</a>
   </sub>
 </p>
@@ -64,7 +66,7 @@
   | **forest-cover-classification** | ML · Math | 581,012 plots · **XGBoost F1 = 0.8458** (vs Logistic `0.7603`), derivations &amp; threshold tuning | [Repo ↗](https://github.com/Sumit95233/forest-cover-classification) |
   | **Student Performance Analysis** | NumPy · Stats | 1,000-student EDA implemented purely on NumPy arrays &amp; stats (no Pandas) | [Repo ↗](https://github.com/Sumit95233/Student-performance-analysis-numpy) |
   | **Python Sales Data Analysis** | Analytics | Revenue, order, category, customer &amp; date-range insights with CSV export | [Repo ↗](https://github.com/Sumit95233/Python-Sales-Data-Analysis) |
-  | **E-Cart with Live Support** | Web App | Responsive e-commerce storefront with integrated live customer support | [Repo ↗](https://github.com/Sumit95233/E-Cart-with-live-support) |
+  | **E-Cart with Live Support** | Web App | Responsive e-commerce storefront with integrated live customer support | [Live ↗](https://e-cart-with-live-support.vercel.app) · [Repo ↗](https://github.com/Sumit95233/E-Cart-with-live-support) |
 
 </details>
 

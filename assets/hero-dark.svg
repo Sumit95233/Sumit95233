@@ -155,7 +155,7 @@
   <rect x="748" y="137" width="160" height="3" rx="1.5" fill="#1C202A"/>
   <rect x="748" y="137" width="132" height="3" rx="1.5" fill="#E87A45"/>
 
-  <text class="sans" x="958" y="114" font-size="27" font-weight="700" fill="#F5F6F8" letter-spacing="-0.8">2 <tspan font-size="11.5" font-weight="700" fill="#34D399">LIVE</tspan></text>
+  <text class="sans" x="958" y="114" font-size="27" font-weight="700" fill="#F5F6F8" letter-spacing="-0.8">3 <tspan font-size="11.5" font-weight="700" fill="#34D399">LIVE</tspan></text>
   <text class="mono" x="958" y="129" font-size="9.4" fill="#677082">Deployed prod apps</text>
   <rect x="958" y="137" width="160" height="3" rx="1.5" fill="#1C202A"/>
   <rect x="958" y="137" width="160" height="3" rx="1.5" fill="#34D399"/>
