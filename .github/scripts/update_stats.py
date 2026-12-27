@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Generate Obsidian Carbon x Warm Copper GitHub telemetry SVG cards.
+"""Generate Titanium Obsidian x Warm Copper & Steel telemetry SVG cards.
 
-Uses only the Python standard library so it runs fast inside GitHub Actions with
-zero third-party dependencies or external stats servers.
+Uses only Python stdlib for fast, zero-dependency GitHub Actions runs.
 """
 
 from __future__ import annotations
@@ -59,48 +58,50 @@ query($login: String!) {
 
 THEMES = {
     "dark": {
-        "bg0": "#0B0C0E",
-        "bg1": "#111216",
-        "card": "#111215",
-        "card_border": "#1C1E24",
-        "outer_border": "#262830",
-        "text": "#F4F4F5",
-        "sub": "#A1A1AA",
-        "muted": "#71717A",
-        "accent0": "#E06C3A",
-        "accent1": "#F4A273",
-        "accent2": "#A1A1AA",
-        "bar_bg": "#22242B",
-        "grid_line": "#22242B",
-        "spark_stroke": "#E06C3A",
-        "spark_top": "#E06C3A",
-        "spark_top_op": "0.28",
-        "spark_bot": "#E06C3A",
-        "spark_bot_op": "0.00",
-        "dot_ring": "#111215",
-        "lang_palette": ["#E06C3A", "#F4A273", "#D4D4D8", "#8A8D98", "#5A5E6A", "#3B3E47"],
+        "bg0": "#07080B",
+        "bg1": "#13161E",
+        "card": "#0B0D12",
+        "card_border": "#191C25",
+        "outer_border": "#232733",
+        "text": "#F5F6F8",
+        "sub": "#9AA2B2",
+        "muted": "#677082",
+        "copper": "#E87A45",
+        "copper_hi": "#F8B287",
+        "steel": "#7C96B8",
+        "live": "#34D399",
+        "bar_bg": "#1C202A",
+        "grid_line": "#1C202A",
+        "spark_stroke": "#E87A45",
+        "spark_top_op": "0.34",
+        "spark_bot": "#7C96B8",
+        "dot_ring": "#0B0D12",
+        "lang_palette": ["#E87A45", "#F8B287", "#7C96B8", "#A3A9B6", "#5E697C", "#39404E"],
+        "badge_bg": "#1E1410",
+        "badge_border": "#4D2A1A",
     },
     "light": {
         "bg0": "#FFFFFF",
-        "bg1": "#FAFAFB",
-        "card": "#FFFFFF",
-        "card_border": "#ECECEF",
-        "outer_border": "#E4E4E7",
-        "text": "#111215",
-        "sub": "#52525B",
-        "muted": "#71717A",
-        "accent0": "#C25528",
-        "accent1": "#9A3F1A",
-        "accent2": "#52525B",
-        "bar_bg": "#E4E4E7",
-        "grid_line": "#E4E4E7",
-        "spark_stroke": "#C25528",
-        "spark_top": "#C25528",
-        "spark_top_op": "0.20",
-        "spark_bot": "#C25528",
-        "spark_bot_op": "0.00",
+        "bg1": "#F8F9FB",
+        "card": "#F8F9FB",
+        "card_border": "#ECEEF2",
+        "outer_border": "#E1E4EA",
+        "text": "#0F1218",
+        "sub": "#505868",
+        "muted": "#727B8C",
+        "copper": "#C45424",
+        "copper_hi": "#9A3C15",
+        "steel": "#47668F",
+        "live": "#059669",
+        "bar_bg": "#E4E7EC",
+        "grid_line": "#E4E7EC",
+        "spark_stroke": "#C45424",
+        "spark_top_op": "0.22",
+        "spark_bot": "#47668F",
         "dot_ring": "#FFFFFF",
-        "lang_palette": ["#C25528", "#E08B5E", "#3F3F46", "#71717A", "#A1A1AA", "#D4D4D8"],
+        "lang_palette": ["#C45424", "#E68D61", "#47668F", "#333A48", "#7A8496", "#B6BDC9"],
+        "badge_bg": "#FCF2ED",
+        "badge_border": "#ECC8B6",
     },
 }
 
@@ -214,7 +215,7 @@ def build_sparkline_paths(weekly: list[tuple[str, int]], x0: float, y0: float, w
 
 def render_svg(username: str, metrics: dict, theme_name: str, synced_label: str) -> str:
     t = THEMES[theme_name]
-    gid = f"ob{theme_name[0]}"
+    gid = f"tb{theme_name[0]}"
     palette = t["lang_palette"]
     esc_user = html.escape(username)
 
@@ -225,24 +226,24 @@ def render_svg(username: str, metrics: dict, theme_name: str, synced_label: str)
     streak_sub = f"{metrics['active_days']} active days · since {since_str}"
 
     kpis = [
-        ("CONTRIBUTIONS (1Y)", str(metrics["total_contrib"]), commit_sub, t["accent0"]),
-        ("PUBLIC REPOS", str(metrics["repo_count"]), repo_sub, t["accent1"]),
-        ("PEAK DAY", str(metrics["peak_count"]), peak_sub, t["accent0"]),
-        ("LONGEST STREAK", f"{metrics['longest_streak']}d", streak_sub, t["accent2"]),
+        ("CONTRIBUTIONS (1Y)", str(metrics["total_contrib"]), commit_sub, t["copper"]),
+        ("PUBLIC REPOS", str(metrics["repo_count"]), repo_sub, t["steel"]),
+        ("PEAK DAY", str(metrics["peak_count"]), peak_sub, t["copper_hi"] if theme_name == "dark" else t["copper"]),
+        ("LONGEST STREAK", f"{metrics['longest_streak']}d", streak_sub, t["live"]),
     ]
 
     kpi_svg = []
     for i, (label, val, sub, color) in enumerate(kpis):
-        cx = 44 + i * (266 + 16)
+        cx = 36 + i * (272 + 13.3)
         kpi_svg.append(
-            f'<rect x="{cx}" y="62" width="266" height="82" rx="11" fill="{t["card"]}" stroke="{t["card_border"]}" stroke-width="1"/>'
-            f'<rect x="{cx + 18}" y="62" width="34" height="2" rx="1" fill="{color}"/>'
-            f'<text class="mono" x="{cx + 18}" y="86" font-size="9.6" font-weight="600" fill="{t["muted"]}" letter-spacing="0.55">{html.escape(label)}</text>'
-            f'<text class="sans" x="{cx + 18}" y="117" font-size="27" font-weight="700" fill="{t["text"]}" letter-spacing="-0.8">{html.escape(val)}</text>'
-            f'<text class="mono" x="{cx + 18}" y="134" font-size="10.2" fill="{t["sub"]}">{html.escape(sub)}</text>'
+            f'<rect x="{cx:.1f}" y="62" width="272" height="86" rx="12" fill="{t["card"]}" stroke="{t["card_border"]}" stroke-width="1"/>'
+            f'<rect x="{cx + 18:.1f}" y="62" width="42" height="2.2" rx="1.1" fill="{color}"/>'
+            f'<text class="mono" x="{cx + 18:.1f}" y="87" font-size="9.5" font-weight="600" fill="{t["muted"]}" letter-spacing="0.6">{html.escape(label)}</text>'
+            f'<text class="sans" x="{cx + 18:.1f}" y="119" font-size="28.5" font-weight="700" fill="{t["text"]}" letter-spacing="-0.8">{html.escape(val)}</text>'
+            f'<text class="mono" x="{cx + 18:.1f}" y="137" font-size="10" fill="{t["sub"]}">{html.escape(sub)}</text>'
         )
 
-    bar_x, bar_y, bar_w, bar_h = 66, 194, 504, 9
+    bar_x, bar_y, bar_w, bar_h = 58, 200, 512, 10
     langs = metrics["languages"]
     total_pct = sum(l["pct"] for l in langs) or 1.0
     bar_segments = []
@@ -259,69 +260,81 @@ def render_svg(username: str, metrics: dict, theme_name: str, synced_label: str)
     legend_svg = []
     for idx, lang in enumerate(langs):
         col, row = idx % 3, idx // 3
-        lx = 66 + col * 174
-        ly = 227 + row * 21
+        lx = 58 + col * 176
+        ly = 236 + row * 22
         name_display = "Jupyter" if lang["name"] == "Jupyter Notebook" else lang["name"]
         legend_svg.append(
-            f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.6" fill="{palette[idx % len(palette)]}"/>'
-            f'<text class="sans" x="{lx + 14}" y="{ly}" font-size="11.2" font-weight="500" fill="{t["text"]}">{html.escape(name_display)}</text>'
-            f'<text class="mono" x="{lx + 154}" y="{ly}" font-size="10.4" fill="{t["muted"]}" text-anchor="end">{lang["pct"]:.1f}%</text>'
+            f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.8" fill="{palette[idx % len(palette)]}"/>'
+            f'<text class="sans" x="{lx + 14}" y="{ly}" font-size="11.3" font-weight="600" fill="{t["text"]}">{html.escape(name_display)}</text>'
+            f'<text class="mono" x="{lx + 158}" y="{ly}" font-size="10.4" fill="{t["muted"]}" text-anchor="end">{lang["pct"]:.1f}%</text>'
         )
 
     weekly = metrics["weekly"]
-    sx, sy, sw, sh = 630, 192, 504, 46
+    sx, sy, sw, sh = 630, 198, 512, 50
     line_d, area_d, px, py, peak_wk_val = build_sparkline_paths(weekly, sx, sy, sw, sh)
     start_lbl = format_month_year(weekly[0][0]) if weekly else ""
     end_lbl = format_month_year(weekly[-1][0]) if weekly else ""
-    wk_peak_lbl = f"peak week: {peak_wk_val}" if peak_wk_val else ""
+    wk_peak_lbl = f"peak wk: {peak_wk_val}" if peak_wk_val else ""
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" role="img" aria-label="GitHub Activity for {esc_user}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="306" viewBox="0 0 1200 306" role="img" aria-label="GitHub Telemetry for {esc_user}">
   <defs>
-    <linearGradient id="sBg{gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="stBg{gid}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['bg0']}"/>
       <stop offset="100%" stop-color="{t['bg1']}"/>
     </linearGradient>
-    <linearGradient id="sArea{gid}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t['spark_top']}" stop-opacity="{t['spark_top_op']}"/>
-      <stop offset="100%" stop-color="{t['spark_bot']}" stop-opacity="{t['spark_bot_op']}"/>
+    <linearGradient id="stArea{gid}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{t['spark_stroke']}" stop-opacity="{t['spark_top_op']}"/>
+      <stop offset="100%" stop-color="{t['spark_bot']}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="sClip{gid}"><rect x="12" y="10" width="1176" height="272" rx="14"/></clipPath>
-    <clipPath id="langClip{gid}"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/></clipPath>
+    <linearGradient id="stSheen{gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['copper']}" stop-opacity="0"/>
+      <stop offset="35%" stop-color="{t['copper']}" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="{t['steel']}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="{t['steel']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="stClip{gid}"><rect x="12" y="8" width="1176" height="290" rx="15"/></clipPath>
+    <clipPath id="stLang{gid}"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/></clipPath>
     <style>
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }}
       .mono {{ font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
+      .pk {{ animation: pk{gid} 2.2s ease-in-out infinite; }}
+      @keyframes pk{gid} {{ 0%, 100% {{ opacity: 0.9; }} 50% {{ opacity: 0.3; }} }}
     </style>
   </defs>
 
-  <g clip-path="url(#sClip{gid})">
-    <rect x="12" y="10" width="1176" height="272" fill="url(#sBg{gid})"/>
+  <g clip-path="url(#stClip{gid})">
+    <rect x="12" y="8" width="1176" height="290" fill="url(#stBg{gid})"/>
+    <rect x="12" y="8" width="1176" height="1.6" fill="url(#stSheen{gid})"/>
   </g>
-  <rect x="12" y="10" width="1176" height="272" rx="14" fill="none" stroke="{t['outer_border']}" stroke-width="1"/>
+  <rect x="12" y="8" width="1176" height="290" rx="15" fill="none" stroke="{t['outer_border']}" stroke-width="1"/>
 
-  <text class="mono" x="44" y="40" font-size="10.4" font-weight="600" fill="{t['text']}" letter-spacing="0.85">GITHUB ACTIVITY</text>
-  <text class="mono" x="172" y="40" font-size="10.4" fill="{t['muted']}">·  @{esc_user}</text>
-  <text class="mono" x="1156" y="40" font-size="10.2" fill="{t['muted']}" text-anchor="end">synced {html.escape(synced_label)}</text>
+  <circle class="pk" cx="42" cy="36" r="3.2" fill="{t['live']}"/>
+  <text class="mono" x="54" y="40" font-size="10.4" font-weight="700" fill="{t['text']}" letter-spacing="0.85">GITHUB TELEMETRY</text>
+  <text class="mono" x="192" y="40" font-size="10.2" fill="{t['muted']}">·  @{esc_user}</text>
+  <text class="mono" x="1164" y="40" font-size="10" fill="{t['muted']}" text-anchor="end">synced {html.escape(synced_label)}</text>
 
   {"".join(kpi_svg)}
 
-  <rect x="44" y="160" width="548" height="102" rx="11" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
-  <text class="mono" x="66" y="181" font-size="9.6" font-weight="600" fill="{t['muted']}" letter-spacing="0.65">TOP LANGUAGES</text>
-  <text class="mono" x="570" y="181" font-size="9.6" fill="{t['muted']}" text-anchor="end">by repository bytes</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{t['bar_bg']}"/>
-  <g clip-path="url(#langClip{gid})">{"".join(bar_segments)}</g>
+  <rect x="36" y="164" width="556" height="110" rx="12" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
+  <text class="mono" x="58" y="186" font-size="9.5" font-weight="600" fill="{t['muted']}" letter-spacing="0.65">TOP LANGUAGES</text>
+  <text class="mono" x="570" y="186" font-size="9.5" fill="{t['muted']}" text-anchor="end">by repository bytes</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{t['bar_bg']}"/>
+  <g clip-path="url(#stLang{gid})">{"".join(bar_segments)}</g>
   {"".join(legend_svg)}
 
-  <rect x="608" y="160" width="548" height="102" rx="11" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
-  <text class="mono" x="630" y="181" font-size="9.6" font-weight="600" fill="{t['muted']}" letter-spacing="0.65">52-WEEK CONTRIBUTION CURVE</text>
-  <text class="mono" x="1134" y="181" font-size="9.6" font-weight="600" fill="{t['accent0']}" text-anchor="end">{html.escape(wk_peak_lbl)}</text>
+  <rect x="608" y="164" width="556" height="110" rx="12" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
+  <text class="mono" x="630" y="186" font-size="9.5" font-weight="600" fill="{t['muted']}" letter-spacing="0.65">52-WEEK MOMENTUM</text>
+  <rect x="1056" y="173" width="86" height="18" rx="9" fill="{t['badge_bg']}" stroke="{t['badge_border']}" stroke-width="0.8"/>
+  <text class="mono" x="1099" y="185" font-size="8.8" font-weight="700" fill="{t['copper_hi'] if theme_name == 'dark' else t['copper']}" text-anchor="middle">{html.escape(wk_peak_lbl)}</text>
   <line x1="{sx}" y1="{sy + 6}" x2="{sx + sw}" y2="{sy + 6}" stroke="{t['grid_line']}" stroke-width="0.9" stroke-dasharray="3 4"/>
   <line x1="{sx}" y1="{sy + sh / 2 + 3}" x2="{sx + sw}" y2="{sy + sh / 2 + 3}" stroke="{t['grid_line']}" stroke-width="0.9" stroke-dasharray="3 4"/>
   <line x1="{sx}" y1="{sy + sh}" x2="{sx + sw}" y2="{sy + sh}" stroke="{t['grid_line']}" stroke-width="1"/>
-  <path d="{area_d}" fill="url(#sArea{gid})"/>
-  <path d="{line_d}" fill="none" stroke="{t['spark_stroke']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="{px:.1f}" cy="{py:.1f}" r="3.8" fill="{t['spark_stroke']}" stroke="{t['dot_ring']}" stroke-width="2"/>
-  <text class="mono" x="{sx}" y="252" font-size="9.6" fill="{t['muted']}">{html.escape(start_lbl)}</text>
-  <text class="mono" x="{sx + sw}" y="252" font-size="9.6" fill="{t['muted']}" text-anchor="end">{html.escape(end_lbl)}</text>
+  <path d="{area_d}" fill="url(#stArea{gid})"/>
+  <path d="{line_d}" fill="none" stroke="{t['spark_stroke']}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="pk" cx="{px:.1f}" cy="{py:.1f}" r="8" fill="{t['spark_stroke']}" opacity="0.24"/>
+  <circle cx="{px:.1f}" cy="{py:.1f}" r="4.2" fill="{t['spark_stroke']}" stroke="{t['dot_ring']}" stroke-width="2"/>
+  <text class="mono" x="{sx}" y="264" font-size="9.6" fill="{t['muted']}">{html.escape(start_lbl)}</text>
+  <text class="mono" x="{sx + sw}" y="264" font-size="9.6" fill="{t['muted']}" text-anchor="end">{html.escape(end_lbl)}</text>
 </svg>
 """
 

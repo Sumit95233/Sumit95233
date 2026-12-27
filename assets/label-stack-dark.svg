@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="44" viewBox="0 0 1200 44" role="img" aria-label="TECH STACK">
+  <defs>
+    <linearGradient id="lblLine_stackd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E87A45" stop-opacity="0.65"/>
+      <stop offset="18%" stop-color="#232733" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#232733" stop-opacity="0.35"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+  <rect x="12" y="13" width="44" height="22" rx="6" fill="#1E1410" stroke="#4D2A1A" stroke-width="0.9"/>
+  <text class="mono" x="34" y="27.5" font-size="10" font-weight="700" fill="#E87A45" text-anchor="middle">03</text>
+  <text class="mono" x="68" y="28.2" font-size="12.6" font-weight="700" fill="#F5F6F8" letter-spacing="1.4">TECH STACK</text>
+  <line x1="180" y1="24" x2="1038" y2="24" stroke="url(#lblLine_stackd)" stroke-width="1"/>
+  <text class="mono" x="1188" y="27.5" font-size="10.2" fill="#677082" text-anchor="end">45 tools · 4 domains</text>
+</svg>

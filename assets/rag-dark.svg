@@ -1,101 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="Citation-Grounded RAG Pipeline — Docsy">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="248" viewBox="0 0 1200 248" role="img" aria-label="Citation-Grounded RAG Pipeline Architecture — Docsy">
   <defs>
-    <linearGradient id="rpBg_d" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B0C0E"/>
-      <stop offset="100%" stop-color="#111216"/>
+    <linearGradient id="brBg_d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07080B"/>
+      <stop offset="100%" stop-color="#13161E"/>
     </linearGradient>
-    <pattern id="rpDots_d" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="1.2" cy="1.2" r="0.8" fill="#52525B" fill-opacity="0.16"/>
+    <radialGradient id="brSpot_d" cx="54%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#E87A45" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#E87A45" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="brDots_d" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="0.85" fill="#5C6475" fill-opacity="0.18"/>
     </pattern>
-    <clipPath id="rpClip_d"><rect x="12" y="8" width="1176" height="204" rx="14"/></clipPath>
+    <clipPath id="brClip_d"><rect x="12" y="8" width="1176" height="232" rx="15"/></clipPath>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .wire { stroke-dasharray: 4 5; animation: rpf_d 2.6s linear infinite; }
-      @keyframes rpf_d { to { stroke-dashoffset: -18; } }
+      .wire { stroke-dasharray: 4 5; animation: brf_d 2.4s linear infinite; }
+      @keyframes brf_d { to { stroke-dashoffset: -18; } }
     </style>
   </defs>
 
-  <g clip-path="url(#rpClip_d)">
-    <rect x="12" y="8" width="1176" height="204" fill="url(#rpBg_d)"/>
-    <rect x="12" y="8" width="1176" height="204" fill="url(#rpDots_d)"/>
+  <g clip-path="url(#brClip_d)">
+    <rect x="12" y="8" width="1176" height="232" fill="url(#brBg_d)"/>
+    <rect x="12" y="8" width="1176" height="232" fill="url(#brSpot_d)"/>
+    <rect x="12" y="8" width="1176" height="232" fill="url(#brDots_d)"/>
   </g>
-  <rect x="12" y="8" width="1176" height="204" rx="14" fill="none" stroke="#262830" stroke-width="1"/>
+  <rect x="12" y="8" width="1176" height="232" rx="15" fill="none" stroke="#232733" stroke-width="1"/>
 
-  <text class="mono" x="44" y="39" font-size="10.4" font-weight="600" fill="#F4F4F5" letter-spacing="0.8">RAG PIPELINE BLUEPRINT</text>
-  <text class="mono" x="220" y="39" font-size="10.4" fill="#71717A">·  docsy reference architecture</text>
-  <rect x="974" y="24" width="182" height="22" rx="11" fill="#1D1512" stroke="#4A2A1C" stroke-width="0.9"/>
-  <text class="mono" x="1065" y="38.5" font-size="9.4" font-weight="600" fill="#E06C3A" text-anchor="middle">HIT@5 1.00 · 8/8 REFUSAL</text>
+  <!-- Stage lane backgrounds -->
+  <rect x="34" y="54" width="308" height="146" rx="11" fill="#080A0E" fill-opacity="0.55" stroke="#191C25" stroke-width="0.9" stroke-dasharray="3 4"/>
+  <text class="mono" x="48" y="70" font-size="8.4" font-weight="700" fill="#677082" letter-spacing="1.1">STAGE 01 · INGESTION</text>
+
+  <rect x="368" y="54" width="348" height="146" rx="11" fill="#080A0E" fill-opacity="0.55" stroke="#4D2A1A" stroke-opacity="0.65" stroke-width="0.9" stroke-dasharray="3 4"/>
+  <text class="mono" x="382" y="70" font-size="8.4" font-weight="700" fill="#F8B287" letter-spacing="1.1">STAGE 02 · HYBRID RETRIEVAL</text>
+
+  <rect x="728" y="54" width="438" height="146" rx="11" fill="#080A0E" fill-opacity="0.55" stroke="#253145" stroke-opacity="0.8" stroke-width="0.9" stroke-dasharray="3 4"/>
+  <text class="mono" x="742" y="70" font-size="8.4" font-weight="700" fill="#AEC3DE" letter-spacing="1.1">STAGE 03 · GROUNDING &amp; VERIFICATION</text>
+
+  <!-- Header -->
+  <text class="mono" x="44" y="38" font-size="10.4" font-weight="700" fill="#F5F6F8" letter-spacing="0.85">DOCSY · ZERO-HALLUCINATION RAG PIPELINE</text>
+  <rect x="938" y="23" width="218" height="22" rx="11" fill="#1E1410" stroke="#4D2A1A" stroke-width="0.9"/>
+  <text class="mono" x="1047" y="37.5" font-size="9.2" font-weight="700" fill="#F8B287" text-anchor="middle">HIT@5 1.00 · MRR 0.93 · 8/8 REFUSAL</text>
 
   <!-- Circuit wires -->
-  <g fill="none" stroke-width="1.4" stroke-linecap="round">
-    <path d="M 164 116 L 200 116" stroke="#262830"/>
-    <path d="M 164 116 L 200 116" stroke="#E06C3A" class="wire"/>
+  <g fill="none" stroke-width="1.5" stroke-linecap="round">
+    <path d="M 164 134 L 200 134" stroke="#232733"/>
+    <path d="M 164 134 L 200 134" stroke="#E87A45" class="wire"/>
 
-    <path d="M 332 116 C 356 116, 356 86, 382 86" stroke="#262830"/>
-    <path d="M 332 116 C 356 116, 356 86, 382 86" stroke="#E06C3A" class="wire"/>
-    <path d="M 332 116 C 356 116, 356 148, 382 148" stroke="#262830"/>
-    <path d="M 332 116 C 356 116, 356 148, 382 148" stroke="#71717A" class="wire"/>
+    <path d="M 332 134 C 356 134, 356 105, 382 105" stroke="#232733"/>
+    <path d="M 332 134 C 356 134, 356 105, 382 105" stroke="#E87A45" class="wire"/>
+    <path d="M 332 134 C 356 134, 356 164, 382 164" stroke="#232733"/>
+    <path d="M 332 134 C 356 134, 356 164, 382 164" stroke="#7C96B8" class="wire"/>
 
-    <path d="M 526 86 C 552 86, 552 116, 578 116" stroke="#262830"/>
-    <path d="M 526 86 C 552 86, 552 116, 578 116" stroke="#E06C3A" class="wire"/>
-    <path d="M 526 148 C 552 148, 552 116, 578 116" stroke="#262830"/>
-    <path d="M 526 148 C 552 148, 552 116, 578 116" stroke="#71717A" class="wire"/>
+    <path d="M 526 105 C 552 105, 552 134, 578 134" stroke="#232733"/>
+    <path d="M 526 105 C 552 105, 552 134, 578 134" stroke="#E87A45" class="wire"/>
+    <path d="M 526 164 C 552 164, 552 134, 578 134" stroke="#232733"/>
+    <path d="M 526 164 C 552 164, 552 134, 578 134" stroke="#7C96B8" class="wire"/>
 
-    <path d="M 704 116 L 738 116" stroke="#262830"/>
-    <path d="M 704 116 L 738 116" stroke="#E06C3A" class="wire"/>
-    <path d="M 868 116 L 902 116" stroke="#262830"/>
-    <path d="M 868 116 L 902 116" stroke="#E06C3A" class="wire"/>
-    <path d="M 1028 116 L 1060 116" stroke="#262830"/>
-    <path d="M 1028 116 L 1060 116" stroke="#E06C3A" class="wire"/>
+    <path d="M 704 134 L 738 134" stroke="#232733"/>
+    <path d="M 704 134 L 738 134" stroke="#E87A45" class="wire"/>
+    <path d="M 868 134 L 902 134" stroke="#232733"/>
+    <path d="M 868 134 L 902 134" stroke="#7C96B8" class="wire"/>
+    <path d="M 1028 134 L 1060 134" stroke="#232733"/>
+    <path d="M 1028 134 L 1060 134" stroke="#E87A45" class="wire"/>
   </g>
 
-  <g clip-path="url(#rpClip_d)">
-    <circle r="3.2" fill="#E06C3A">
-      <animateMotion dur="3.8s" repeatCount="indefinite" path="M 164 116 L 200 116 L 332 116 C 356 116, 356 86, 382 86 L 526 86 C 552 86, 552 116, 578 116 L 1060 116"/>
+  <!-- Animated signal packets -->
+  <g clip-path="url(#brClip_d)">
+    <circle r="3.4" fill="#F8B287">
+      <animateMotion dur="3.6s" repeatCount="indefinite" path="M 164 134 L 200 134 L 332 134 C 356 134, 356 105, 382 105 L 526 105 C 552 105, 552 134, 578 134 L 1060 134"/>
     </circle>
-    <circle r="2.8" fill="#F4A273" opacity="0">
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.92;1" dur="3.8s" begin="1.9s" repeatCount="indefinite"/>
-      <animateMotion dur="3.8s" begin="1.9s" repeatCount="indefinite" path="M 164 116 L 200 116 L 332 116 C 356 116, 356 148, 382 148 L 526 148 C 552 148, 552 116, 578 116 L 1060 116"/>
+    <circle r="3.1" fill="#AEC3DE" opacity="0">
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.08;0.92;1" dur="3.6s" begin="1.8s" repeatCount="indefinite"/>
+      <animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite" path="M 164 134 L 200 134 L 332 134 C 356 134, 356 164, 382 164 L 526 164 C 552 164, 552 134, 578 134 L 1060 134"/>
     </circle>
   </g>
 
-  <rect x="44" y="86" width="120" height="60" rx="9" fill="#111215" stroke="#262830" stroke-width="1"/>
-  <text class="mono" x="104" y="110" font-size="8.9" font-weight="600" fill="#71717A" text-anchor="middle">01 · INPUT</text>
-  <text class="sans" x="104" y="129" font-size="12.6" font-weight="600" fill="#F4F4F5" text-anchor="middle">PDF Policy</text>
+  <!-- Nodes -->
+  <rect x="44" y="104" width="120" height="60" rx="10" fill="#13161E" stroke="#232733" stroke-width="1"/>
+  <text class="mono" x="104" y="128" font-size="8.8" font-weight="600" fill="#677082" text-anchor="middle">01 · INPUT</text>
+  <text class="sans" x="104" y="147" font-size="12.6" font-weight="600" fill="#F5F6F8" text-anchor="middle">PDF Policy</text>
 
-  <rect x="200" y="86" width="132" height="60" rx="9" fill="#111215" stroke="#262830" stroke-width="1"/>
-  <text class="mono" x="266" y="109" font-size="8.9" font-weight="600" fill="#E06C3A" text-anchor="middle">02 · CHUNK</text>
-  <text class="sans" x="266" y="127" font-size="12.2" font-weight="600" fill="#F4F4F5" text-anchor="middle">Clause Splitter</text>
-  <text class="mono" x="266" y="140" font-size="8.5" fill="#71717A" text-anchor="middle">IDs: 8.A.1, 9.B.4</text>
+  <rect x="200" y="104" width="132" height="60" rx="10" fill="#13161E" stroke="#4D2A1A" stroke-width="1"/>
+  <text class="mono" x="266" y="127" font-size="8.8" font-weight="600" fill="#E87A45" text-anchor="middle">02 · CHUNK</text>
+  <text class="sans" x="266" y="145" font-size="12.2" font-weight="600" fill="#F5F6F8" text-anchor="middle">Clause Splitter</text>
+  <text class="mono" x="266" y="158" font-size="8.4" fill="#677082" text-anchor="middle">IDs: 8.A.1, 9.B.4</text>
 
-  <rect x="382" y="60" width="144" height="52" rx="9" fill="#111215" stroke="#4A2A1C" stroke-width="1"/>
-  <text class="mono" x="454" y="82" font-size="8.9" font-weight="600" fill="#E06C3A" text-anchor="middle">BM25 LEXICAL</text>
-  <text class="mono" x="454" y="99" font-size="10" fill="#A1A1AA" text-anchor="middle">exact terms · 0.97</text>
+  <rect x="382" y="80" width="144" height="50" rx="9.5" fill="#13161E" stroke="#4D2A1A" stroke-width="1"/>
+  <text class="mono" x="454" y="101" font-size="8.8" font-weight="700" fill="#E87A45" text-anchor="middle">BM25 LEXICAL</text>
+  <text class="mono" x="454" y="117" font-size="9.8" fill="#9AA2B2" text-anchor="middle">exact terms · 0.97</text>
 
-  <rect x="382" y="122" width="144" height="52" rx="9" fill="#111215" stroke="#262830" stroke-width="1"/>
-  <text class="mono" x="454" y="144" font-size="8.9" font-weight="600" fill="#D4D4D8" text-anchor="middle">DENSE VECTORS</text>
-  <text class="mono" x="454" y="161" font-size="10" fill="#A1A1AA" text-anchor="middle">bge-small · 0.92</text>
+  <rect x="382" y="139" width="144" height="50" rx="9.5" fill="#13161E" stroke="#253145" stroke-width="1"/>
+  <text class="mono" x="454" y="160" font-size="8.8" font-weight="700" fill="#AEC3DE" text-anchor="middle">DENSE VECTORS</text>
+  <text class="mono" x="454" y="176" font-size="9.8" fill="#9AA2B2" text-anchor="middle">bge-small · 0.92</text>
 
-  <rect x="578" y="86" width="126" height="60" rx="9" fill="#1D1512" stroke="#4A2A1C" stroke-width="1.15"/>
-  <text class="mono" x="641" y="109" font-size="8.9" font-weight="600" fill="#E06C3A" text-anchor="middle">03 · FUSE</text>
-  <text class="sans" x="641" y="127" font-size="12.2" font-weight="600" fill="#F4F4F5" text-anchor="middle">RRF Hybrid</text>
-  <text class="mono" x="641" y="140" font-size="8.5" fill="#A1A1AA" text-anchor="middle">MRR 0.93 · hit@5 1.0</text>
+  <rect x="578" y="104" width="126" height="60" rx="10" fill="#1E1410" stroke="#E87A45" stroke-width="1.2"/>
+  <text class="mono" x="641" y="127" font-size="8.8" font-weight="700" fill="#F8B287" text-anchor="middle">03 · FUSE</text>
+  <text class="sans" x="641" y="145" font-size="12.2" font-weight="700" fill="#F5F6F8" text-anchor="middle">RRF Hybrid</text>
+  <text class="mono" x="641" y="158" font-size="8.4" fill="#9AA2B2" text-anchor="middle">MRR 0.93 · hit@5 1.0</text>
 
-  <rect x="738" y="86" width="130" height="60" rx="9" fill="#111215" stroke="#262830" stroke-width="1"/>
-  <text class="mono" x="803" y="109" font-size="8.9" font-weight="600" fill="#71717A" text-anchor="middle">04 · GENERATE</text>
-  <text class="sans" x="803" y="127" font-size="12.2" font-weight="600" fill="#F4F4F5" text-anchor="middle">Grounded LLM</text>
-  <text class="mono" x="803" y="140" font-size="8.5" fill="#71717A" text-anchor="middle">or NOT_FOUND</text>
+  <rect x="738" y="104" width="130" height="60" rx="10" fill="#13161E" stroke="#232733" stroke-width="1"/>
+  <text class="mono" x="803" y="127" font-size="8.8" font-weight="600" fill="#AEC3DE" text-anchor="middle">04 · GENERATE</text>
+  <text class="sans" x="803" y="145" font-size="12.2" font-weight="600" fill="#F5F6F8" text-anchor="middle">Grounded LLM</text>
+  <text class="mono" x="803" y="158" font-size="8.4" fill="#677082" text-anchor="middle">or NOT_FOUND</text>
 
-  <rect x="902" y="86" width="126" height="60" rx="9" fill="#111215" stroke="#262830" stroke-width="1"/>
-  <text class="mono" x="965" y="109" font-size="8.9" font-weight="600" fill="#E06C3A" text-anchor="middle">05 · VERIFY</text>
-  <text class="sans" x="965" y="127" font-size="12.2" font-weight="600" fill="#F4F4F5" text-anchor="middle">ID Checker</text>
-  <text class="mono" x="965" y="140" font-size="8.5" fill="#71717A" text-anchor="middle">drops invented IDs</text>
+  <rect x="902" y="104" width="126" height="60" rx="10" fill="#11161F" stroke="#253145" stroke-width="1.15"/>
+  <text class="mono" x="965" y="127" font-size="8.8" font-weight="700" fill="#AEC3DE" text-anchor="middle">05 · VERIFY</text>
+  <text class="sans" x="965" y="145" font-size="12.2" font-weight="600" fill="#F5F6F8" text-anchor="middle">ID Checker</text>
+  <text class="mono" x="965" y="158" font-size="8.4" fill="#9AA2B2" text-anchor="middle">drops invented IDs</text>
 
-  <rect x="1060" y="86" width="98" height="60" rx="9" fill="#221611" stroke="#E06C3A" stroke-width="1.35"/>
-  <text class="mono" x="1109" y="109" font-size="8.9" font-weight="700" fill="#F4A273" text-anchor="middle">OUTPUT</text>
-  <text class="sans" x="1109" y="127" font-size="11.8" font-weight="700" fill="#F4F4F5" text-anchor="middle">Proof +</text>
-  <text class="sans" x="1109" y="140" font-size="10.8" font-weight="600" fill="#F4A273" text-anchor="middle">Answer &#x2713;</text>
+  <rect x="1060" y="104" width="98" height="60" rx="10" fill="#1E1410" stroke="#E87A45" stroke-width="1.4"/>
+  <text class="mono" x="1109" y="127" font-size="8.8" font-weight="700" fill="#F8B287" text-anchor="middle">OUTPUT</text>
+  <text class="sans" x="1109" y="145" font-size="11.8" font-weight="700" fill="#F8F9FA" text-anchor="middle">Proof +</text>
+  <text class="sans" x="1109" y="158" font-size="10.8" font-weight="600" fill="#F8B287" text-anchor="middle">Answer &#x2713;</text>
 
-  <text class="mono" x="44" y="196" font-size="9.6" fill="#71717A">1-document labelled benchmark (n=46: 38 answerable, 8 unanswerable) · zero invented citations passed validation</text>
+  <text class="mono" x="44" y="222" font-size="9.5" fill="#677082">1-document labelled benchmark (n=46: 38 answerable, 8 unanswerable) · zero invented citations passed validation</text>
 </svg>

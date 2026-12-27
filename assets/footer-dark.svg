@@ -1,28 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="104" viewBox="0 0 1200 104" role="img" aria-label="Footer — Sumit Raj">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="124" viewBox="0 0 1200 124" role="img" aria-label="Footer — Sumit Raj">
   <defs>
-    <linearGradient id="ftBg_d" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B0C0E"/>
-      <stop offset="100%" stop-color="#111216"/>
+    <linearGradient id="bfBg_d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07080B"/>
+      <stop offset="100%" stop-color="#13161E"/>
     </linearGradient>
-    <radialGradient id="ftGlow_d" cx="50%" cy="0%" r="60%">
-      <stop offset="0%" stop-color="#E06C3A" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#E06C3A" stop-opacity="0"/>
+    <radialGradient id="bfGlowC_d" cx="42%" cy="0%" r="55%">
+      <stop offset="0%" stop-color="#E87A45" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E87A45" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="ftClip_d"><rect x="12" y="10" width="1176" height="84" rx="14"/></clipPath>
+    <radialGradient id="bfGlowS_d" cx="65%" cy="100%" r="48%">
+      <stop offset="0%" stop-color="#7C96B8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#7C96B8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bfTop_d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E87A45" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#E87A45" stop-opacity="0.7"/>
+      <stop offset="65%" stop-color="#7C96B8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7C96B8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="bfClip_d"><rect x="12" y="10" width="1176" height="104" rx="16"/></clipPath>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
     </style>
   </defs>
-  <g clip-path="url(#ftClip_d)">
-    <rect x="12" y="10" width="1176" height="84" fill="url(#ftBg_d)"/>
-    <rect x="12" y="10" width="1176" height="84" fill="url(#ftGlow_d)"/>
+  <g clip-path="url(#bfClip_d)">
+    <rect x="12" y="10" width="1176" height="104" fill="url(#bfBg_d)"/>
+    <rect x="12" y="10" width="1176" height="104" fill="url(#bfGlowC_d)"/>
+    <rect x="12" y="10" width="1176" height="104" fill="url(#bfGlowS_d)"/>
+    <rect x="12" y="10" width="1176" height="1.6" fill="url(#bfTop_d)"/>
   </g>
-  <rect x="12" y="10" width="1176" height="84" rx="14" fill="none" stroke="#262830" stroke-width="1"/>
-  <text class="sans" x="600" y="48" font-size="17" font-weight="600" fill="#F4F4F5" text-anchor="middle" letter-spacing="-0.25">
-    Let's build something <tspan fill="#E06C3A">measurable</tspan>, fast, and reliable.
+  <rect x="12" y="10" width="1176" height="104" rx="16" fill="none" stroke="#232733" stroke-width="1"/>
+  <text class="mono" x="600" y="38" font-size="9.6" font-weight="600" fill="#F8B287" text-anchor="middle" letter-spacing="1.2">AVAILABLE FOR DATA ANALYST · APPLIED AI · FULL-STACK ROLES</text>
+  <text class="sans" x="600" y="68" font-size="20" font-weight="700" fill="#F5F6F8" text-anchor="middle" letter-spacing="-0.35">
+    Let's build something <tspan fill="#E87A45">measurable</tspan>, <tspan fill="#AEC3DE">fast</tspan>, and enduring.
   </text>
-  <text class="mono" x="600" y="72" font-size="11" fill="#71717A" text-anchor="middle" letter-spacing="0.35">
-    Sumit Raj  ·  Chandigarh University '27  ·  sumitrajslm2018@gmail.com
+  <text class="mono" x="600" y="94" font-size="10.8" fill="#677082" text-anchor="middle" letter-spacing="0.3">
+    sumitrajslm2018@gmail.com  ·  github.com/Sumit95233  ·  Chandigarh University '27
   </text>
 </svg>

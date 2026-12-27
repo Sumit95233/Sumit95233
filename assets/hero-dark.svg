@@ -1,121 +1,188 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Sumit Raj — Applied AI &amp; RAG, Data Analytics, Full-Stack">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="368" viewBox="0 0 1200 368" role="img" aria-label="Sumit Raj — Applied AI &amp; RAG, Data Analytics, Full-Stack Engineering">
   <defs>
-    <linearGradient id="obBg_d" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B0C0E"/>
-      <stop offset="100%" stop-color="#111216"/>
+    <linearGradient id="bhBg_d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07080B"/>
+      <stop offset="55%" stop-color="#0E1016"/>
+      <stop offset="100%" stop-color="#0A0C10"/>
     </linearGradient>
-    <radialGradient id="obGlow_d" cx="82%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="#E06C3A" stop-opacity="0.18"/>
-      <stop offset="60%" stop-color="#E06C3A" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#E06C3A" stop-opacity="0"/>
+
+    <!-- Dual cinematic studio lighting: warm copper key-light + cool steel rim -->
+    <radialGradient id="bhSpotC_d" cx="82%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#E87A45" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#E87A45" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#E87A45" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="obGlowL_d" cx="12%" cy="92%" r="42%">
-      <stop offset="0%" stop-color="#F4A273" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#F4A273" stop-opacity="0"/>
+    <radialGradient id="bhSpotS_d" cx="14%" cy="94%" r="48%">
+      <stop offset="0%" stop-color="#7C96B8" stop-opacity="0.13"/>
+      <stop offset="60%" stop-color="#7C96B8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#7C96B8" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="obHair_d" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E06C3A" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#E06C3A" stop-opacity="0.75"/>
-      <stop offset="58%" stop-color="#F4A273" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#E06C3A" stop-opacity="0"/>
+
+    <linearGradient id="bhName_d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F6F8"/>
+      <stop offset="55%" stop-color="#F8B287"/>
+      <stop offset="100%" stop-color="#E87A45"/>
     </linearGradient>
-    <pattern id="obDots_d" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.2" cy="1.2" r="0.85" fill="#52525B" fill-opacity="0.16"/>
+
+    <linearGradient id="bhSheen_d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="58%" stop-color="#E87A45" stop-opacity="0.55"/>
+      <stop offset="82%" stop-color="#7C96B8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="bhBorder_d" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#232733" stop-opacity="1"/>
+      <stop offset="48%" stop-color="#4D2A1A" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#253145" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="bhSweep_d" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F8B287" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="bhGrid_d" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#5C6475" stroke-opacity="0.18" stroke-width="0.65"/>
     </pattern>
-    <radialGradient id="obMaskGrad_d" cx="70%" cy="40%" r="65%">
+    <radialGradient id="bhMaskG_d" cx="58%" cy="42%" r="62%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
     </radialGradient>
-    <mask id="obMask_d">
-      <rect x="12" y="10" width="1176" height="300" fill="url(#obMaskGrad_d)"/>
-    </mask>
-    <clipPath id="obClip_d">
-      <rect x="12" y="10" width="1176" height="300" rx="16"/>
-    </clipPath>
+    <mask id="bhMask_d"><rect x="12" y="10" width="1176" height="348" fill="url(#bhMaskG_d)"/></mask>
+    <clipPath id="bhClip_d"><rect x="12" y="10" width="1176" height="348" rx="18"/></clipPath>
+
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .pdot { animation: obpd_d 2.6s ease-in-out infinite; }
-      @keyframes obpd_d { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-      .c1 { animation: obs1_d 16s infinite; }
-      .c2 { animation: obs2_d 16s infinite; }
-      .c3 { animation: obs3_d 16s infinite; }
-      .c4 { animation: obs4_d 16s infinite; }
-      @keyframes obs1_d { 0%, 21% { opacity: 1; transform: translateY(0); } 25%, 96% { opacity: 0; transform: translateY(-4px); } 97% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(0); } }
-      @keyframes obs2_d { 0%, 24% { opacity: 0; transform: translateY(4px); } 28%, 46% { opacity: 1; transform: translateY(0); } 50%, 100% { opacity: 0; transform: translateY(-4px); } }
-      @keyframes obs3_d { 0%, 49% { opacity: 0; transform: translateY(4px); } 53%, 71% { opacity: 1; transform: translateY(0); } 75%, 100% { opacity: 0; transform: translateY(-4px); } }
-      @keyframes obs4_d { 0%, 74% { opacity: 0; transform: translateY(4px); } 78%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-4px); } }
-      .cur { animation: obbl_d 1.05s steps(1, end) infinite; }
-      @keyframes obbl_d { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      .ping { transform-origin: 73px 68px; animation: bping_d 2.6s ease-out infinite; }
+      @keyframes bping_d { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.8); opacity: 0; } }
+      .pdot { animation: bpd_d 2.6s ease-in-out infinite; }
+      @keyframes bpd_d { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+      .sweep { animation: bsw_d 9s ease-in-out infinite; }
+      @keyframes bsw_d { 0% { transform: translateX(-480px); } 100% { transform: translateX(1340px); } }
+      .c1 { animation: bc1_d 16s infinite; }
+      .c2 { animation: bc2_d 16s infinite; }
+      .c3 { animation: bc3_d 16s infinite; }
+      .c4 { animation: bc4_d 16s infinite; }
+      @keyframes bc1_d { 0%, 21% { opacity: 1; transform: translateY(0); } 25%, 96% { opacity: 0; transform: translateY(-4px); } 97% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(0); } }
+      @keyframes bc2_d { 0%, 24% { opacity: 0; transform: translateY(4px); } 28%, 46% { opacity: 1; transform: translateY(0); } 50%, 100% { opacity: 0; transform: translateY(-4px); } }
+      @keyframes bc3_d { 0%, 49% { opacity: 0; transform: translateY(4px); } 53%, 71% { opacity: 1; transform: translateY(0); } 75%, 100% { opacity: 0; transform: translateY(-4px); } }
+      @keyframes bc4_d { 0%, 74% { opacity: 0; transform: translateY(4px); } 78%, 96% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-4px); } }
+      .cur { animation: bbl_d 1s steps(1, end) infinite; }
+      @keyframes bbl_d { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     </style>
   </defs>
 
-  <g clip-path="url(#obClip_d)">
-    <rect x="12" y="10" width="1176" height="300" fill="url(#obBg_d)"/>
-    <rect x="12" y="10" width="1176" height="300" fill="url(#obGlow_d)"/>
-    <rect x="12" y="10" width="1176" height="300" fill="url(#obGlowL_d)"/>
-    <rect x="12" y="10" width="1176" height="300" fill="url(#obDots_d)" mask="url(#obMask_d)"/>
-    <rect x="12" y="10" width="1176" height="1.5" fill="url(#obHair_d)"/>
+  <g clip-path="url(#bhClip_d)">
+    <rect x="12" y="10" width="1176" height="348" fill="url(#bhBg_d)"/>
+    <rect x="12" y="10" width="1176" height="348" fill="url(#bhSpotC_d)"/>
+    <rect x="12" y="10" width="1176" height="348" fill="url(#bhSpotS_d)"/>
+    <rect x="12" y="10" width="1176" height="348" fill="url(#bhGrid_d)" mask="url(#bhMask_d)"/>
+    <polygon class="sweep" points="0,0 190,0 60,368 -130,368" fill="url(#bhSweep_d)"/>
+    <!-- Specular titanium top rim -->
+    <rect x="12" y="10" width="1176" height="1.6" fill="url(#bhSheen_d)"/>
+    <!-- Subtle bottom horizon line -->
+    <line x1="12" y1="357" x2="1188" y2="357" stroke="#191C25" stroke-width="1"/>
   </g>
-  <rect x="12" y="10" width="1176" height="300" rx="16" fill="none" stroke="#262830" stroke-width="1"/>
+  <rect x="12" y="10" width="1176" height="348" rx="18" fill="none" stroke="url(#bhBorder_d)" stroke-width="1.15"/>
 
-  <!-- Left column -->
-  <rect x="56" y="48" width="244" height="28" rx="14" fill="#17181C" stroke="#262830" stroke-width="1"/>
-  <circle class="pdot" cx="73" cy="62" r="3.4" fill="#22C55E"/>
-  <text class="mono" x="86" y="65.8" font-size="10.4" font-weight="600" fill="#D4D4D8" letter-spacing="0.45">OPEN TO ROLES · CSE '27</text>
+  <!-- Subtle architectural corner dots -->
+  <circle cx="30" cy="28" r="1.4" fill="#677082" opacity="0.5"/>
+  <circle cx="1170" cy="28" r="1.4" fill="#677082" opacity="0.5"/>
+  <circle cx="30" cy="340" r="1.4" fill="#677082" opacity="0.5"/>
+  <circle cx="1170" cy="340" r="1.4" fill="#677082" opacity="0.5"/>
 
-  <text class="sans" x="54" y="142" font-size="68" font-weight="700" letter-spacing="-2.4" fill="#F4F4F5">Sumit Raj<tspan fill="#E06C3A">.</tspan></text>
+  <!-- ================= LEFT COLUMN ================= -->
+  <rect x="54" y="53" width="376" height="30" rx="15" fill="#141720" stroke="#232733" stroke-width="1"/>
+  <circle class="ping" cx="73" cy="68" r="3.6" fill="#34D399"/>
+  <circle class="pdot" cx="73" cy="68" r="3.6" fill="#34D399"/>
+  <text class="mono" x="88" y="72" font-size="10.2" font-weight="600" fill="#D1D5DF" letter-spacing="0.45">OPEN TO ROLES · B.E. CSE '27 · CHANDIGARH UNIV.</text>
 
-  <text class="sans" x="56" y="179" font-size="19.5" font-weight="500" fill="#D4D4D8" letter-spacing="-0.15">
-    Applied AI &amp; RAG<tspan fill="#71717A">  ·  </tspan>Data Analytics<tspan fill="#71717A">  ·  </tspan>Full-Stack
+  <!-- Monumental wordmark -->
+  <text class="sans" x="52" y="156" font-size="74" font-weight="800" letter-spacing="-2.6" fill="#F5F6F8">
+    Sumit <tspan fill="url(#bhName_d)">Raj</tspan><tspan fill="#E87A45">.</tspan>
   </text>
-  <text class="sans" x="56" y="205" font-size="13.5" fill="#71717A">
-    Chandigarh University — turning noisy data into reliable, citation-grounded systems.
+
+  <!-- Crisp role & positioning -->
+  <text class="sans" x="54" y="196" font-size="20" font-weight="500" fill="#D1D5DF" letter-spacing="-0.15">
+    Applied AI &amp; RAG<tspan fill="#E87A45" font-weight="700">   ·   </tspan>Data Analytics<tspan fill="#7C96B8" font-weight="700">   ·   </tspan>Full-Stack
+  </text>
+  <text class="sans" x="54" y="222" font-size="13.5" fill="#677082">
+    Building citation-grounded AI pipelines, explainable ML, and production web systems.
   </text>
 
-  <!-- Minimal CLI Ticker -->
-  <rect x="56" y="232" width="604" height="40" rx="9" fill="#0B0C0E" stroke="#262830" stroke-width="1"/>
-  <text class="mono" x="74" y="256.5" font-size="12.5" font-weight="700" fill="#E06C3A">&gt;</text>
-  <g class="mono" font-size="11.8" fill="#A1A1AA">
-    <text class="c1" x="92" y="256">shipping <tspan fill="#F4F4F5" font-weight="600">clinical-risk-ai</tspan> — ML + SHAP + voice AI (45+ langs)</text>
-    <text class="c2" x="92" y="256">benchmarking <tspan fill="#F4F4F5" font-weight="600">docsy</tspan> — hybrid RAG (hit@5: 1.00 · MRR 0.93)</text>
-    <text class="c3" x="92" y="256">building <tspan fill="#F4F4F5" font-weight="600">cluegrid</tspan> — Neo4j + Qdrant + DuckDB + LangGraph</text>
-    <text class="c4" x="92" y="256">running <tspan fill="#F4F4F5" font-weight="600">serve-x</tspan> — NGO platform · 41/41 API tests passing</text>
+  <!-- Dual-line Machined Terminal Window -->
+  <rect x="54" y="248" width="626" height="66" rx="11" fill="#080A0E" stroke="#232733" stroke-width="1"/>
+  <line x1="54" y1="248.5" x2="680" y2="248.5" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+  <circle cx="72" cy="264" r="3.2" fill="#E87A45" opacity="0.85"/>
+  <circle cx="84" cy="264" r="3.2" fill="#677082" opacity="0.45"/>
+  <circle cx="96" cy="264" r="3.2" fill="#677082" opacity="0.30"/>
+  <text class="mono" x="662" y="267.5" font-size="9.4" fill="#677082" text-anchor="end">zsh · live build log</text>
+  <line x1="54" y1="276" x2="680" y2="276" stroke="#191C25" stroke-width="1"/>
+  <text class="mono" x="70" y="298" font-size="12" font-weight="700" fill="#E87A45">&#x276F;</text>
+  <g class="mono" font-size="11.6">
+    <text class="c1" x="87" y="298" fill="#F5F6F8">deploy <tspan fill="#F8B287" font-weight="600">clinical-risk-ai</tspan> <tspan fill="#677082">--stack</tspan> <tspan fill="#9AA2B2">ML+SHAP+Voice (45+ langs)</tspan></text>
+    <text class="c2" x="87" y="298" fill="#F5F6F8">eval <tspan fill="#F8B287" font-weight="600">docsy</tspan> <tspan fill="#677082">--hybrid-rag</tspan> <tspan fill="#9AA2B2">hit@5=1.00 · MRR=0.93 · 8/8 refusal</tspan></text>
+    <text class="c3" x="87" y="298" fill="#F5F6F8">run <tspan fill="#AEC3DE" font-weight="600">cluegrid</tspan> <tspan fill="#677082">--graphrag</tspan> <tspan fill="#9AA2B2">Neo4j · Qdrant · DuckDB · LangGraph</tspan></text>
+    <text class="c4" x="87" y="298" fill="#F5F6F8">test <tspan fill="#AEC3DE" font-weight="600">serve-x</tspan> <tspan fill="#677082">--vitest</tspan> <tspan fill="#9AA2B2">41/41 API integration tests passing</tspan></text>
   </g>
-  <rect class="cur" x="580" y="245" width="5.5" height="13.5" rx="1" fill="#E06C3A"/>
-  <line x1="600" y1="242" x2="600" y2="262" stroke="#262830" stroke-width="1"/>
-  <g class="mono" font-size="9.8" font-weight="600" fill="#71717A" text-anchor="middle">
-    <text class="c1" x="630" y="255.5">01/04</text>
-    <text class="c2" x="630" y="255.5">02/04</text>
-    <text class="c3" x="630" y="255.5">03/04</text>
-    <text class="c4" x="630" y="255.5">04/04</text>
+  <rect class="cur" x="606" y="287" width="5.5" height="13.5" rx="1" fill="#E87A45"/>
+  <line x1="624" y1="285" x2="624" y2="303" stroke="#232733" stroke-width="1"/>
+  <g class="mono" font-size="9.6" font-weight="600" fill="#677082" text-anchor="middle">
+    <text class="c1" x="652" y="298">01/04</text>
+    <text class="c2" x="652" y="298">02/04</text>
+    <text class="c3" x="652" y="298">03/04</text>
+    <text class="c4" x="652" y="298">04/04</text>
   </g>
 
-  <!-- Right column: Executive Snapshot Bento Card -->
-  <rect x="748" y="42" width="398" height="236" rx="14" fill="#0B0C0E" stroke="#262830" stroke-width="1"/>
-  <line x1="748" y1="78" x2="1146" y2="78" stroke="#1C1E24" stroke-width="1"/>
-  <text class="mono" x="770" y="64" font-size="10.2" font-weight="600" fill="#71717A" letter-spacing="0.9">SELECTED SNAPSHOT</text>
-  <circle class="pdot" cx="1072" cy="60.5" r="3" fill="#E06C3A"/>
-  <text class="mono" x="1124" y="64" font-size="10" font-weight="600" fill="#E06C3A" text-anchor="end">ACTIVE</text>
+  <!-- ================= RIGHT COLUMN: TWO STACKED MACHINED BENTO WIDGETS ================= -->
+  <!-- Top Widget: SYSTEM INDEX (2x2 metrics with micro progress bars) -->
+  <rect x="726" y="46" width="420" height="176" rx="14" fill="#13161E" stroke="#232733" stroke-width="1"/>
+  <line x1="744" y1="46.5" x2="1128" y2="46.5" stroke="url(#bhSheen_d)" stroke-width="1.2"/>
+  <text class="mono" x="748" y="68" font-size="9.6" font-weight="600" fill="#677082" letter-spacing="0.85">SYSTEM.INDEX</text>
+  <rect x="1038" y="56" width="88" height="19" rx="9.5" fill="#1E1410" stroke="#4D2A1A" stroke-width="0.9"/>
+  <circle class="pdot" cx="1050" cy="65.5" r="2.6" fill="#E87A45"/>
+  <text class="mono" x="1088" y="68.8" font-size="8.6" font-weight="700" fill="#F8B287" text-anchor="middle">v2026.LIVE</text>
+  <line x1="726" y1="82" x2="1146" y2="82" stroke="#191C25" stroke-width="1"/>
+  <line x1="936" y1="82" x2="936" y2="222" stroke="#191C25" stroke-width="1"/>
+  <line x1="726" y1="152" x2="1146" y2="152" stroke="#191C25" stroke-width="1"/>
 
-  <!-- 2x2 hairline metric grid -->
-  <line x1="947" y1="78" x2="947" y2="226" stroke="#1C1E24" stroke-width="1"/>
-  <line x1="748" y1="152" x2="1146" y2="152" stroke="#1C1E24" stroke-width="1"/>
+  <text class="sans" x="748" y="114" font-size="27" font-weight="700" fill="#F5F6F8" letter-spacing="-0.8">400<tspan fill="#E87A45">+</tspan></text>
+  <text class="mono" x="748" y="129" font-size="9.4" fill="#677082">DSA problems solved</text>
+  <rect x="748" y="137" width="160" height="3" rx="1.5" fill="#1C202A"/>
+  <rect x="748" y="137" width="132" height="3" rx="1.5" fill="#E87A45"/>
 
-  <text class="sans" x="770" y="117" font-size="30" font-weight="700" fill="#F4F4F5" letter-spacing="-1">400<tspan fill="#E06C3A">+</tspan></text>
-  <text class="mono" x="770" y="135" font-size="10" fill="#71717A">DSA problems solved</text>
+  <text class="sans" x="958" y="114" font-size="27" font-weight="700" fill="#F5F6F8" letter-spacing="-0.8">2 <tspan font-size="11.5" font-weight="700" fill="#34D399">LIVE</tspan></text>
+  <text class="mono" x="958" y="129" font-size="9.4" fill="#677082">Deployed prod apps</text>
+  <rect x="958" y="137" width="160" height="3" rx="1.5" fill="#1C202A"/>
+  <rect x="958" y="137" width="160" height="3" rx="1.5" fill="#34D399"/>
 
-  <text class="sans" x="969" y="117" font-size="30" font-weight="700" fill="#F4F4F5" letter-spacing="-1">2 <tspan font-size="13" font-weight="600" fill="#E06C3A">LIVE</tspan></text>
-  <text class="mono" x="969" y="135" font-size="10" fill="#71717A">Deployed web apps</text>
+  <text class="sans" x="748" y="184" font-size="27" font-weight="700" fill="#F5F6F8" letter-spacing="-0.8">1.00</text>
+  <text class="mono" x="748" y="199" font-size="9.4" fill="#677082">RAG hit@5 (docsy)</text>
+  <rect x="748" y="207" width="160" height="3" rx="1.5" fill="#1C202A"/>
+  <rect x="748" y="207" width="160" height="3" rx="1.5" fill="#F8B287"/>
 
-  <text class="sans" x="770" y="191" font-size="30" font-weight="700" fill="#F4F4F5" letter-spacing="-1">1.00</text>
-  <text class="mono" x="770" y="209" font-size="10" fill="#71717A">Hybrid RAG hit@5 (docsy)</text>
+  <text class="sans" x="958" y="184" font-size="27" font-weight="700" fill="#F5F6F8" letter-spacing="-0.8">581K</text>
+  <text class="mono" x="958" y="199" font-size="9.4" fill="#677082">ML plots modeled</text>
+  <rect x="958" y="207" width="160" height="3" rx="1.5" fill="#1C202A"/>
+  <rect x="958" y="207" width="144" height="3" rx="1.5" fill="#7C96B8"/>
 
-  <text class="sans" x="969" y="191" font-size="30" font-weight="700" fill="#F4F4F5" letter-spacing="-1">581K</text>
-  <text class="mono" x="969" y="209" font-size="10" fill="#71717A">ML forest plots modeled</text>
-
-  <!-- Domain strip -->
-  <line x1="748" y1="226" x2="1146" y2="226" stroke="#1C1E24" stroke-width="1"/>
-  <text class="mono" x="770" y="256" font-size="9.8" font-weight="600" fill="#A1A1AA">AI &amp; RAG<tspan fill="#E06C3A">  ·  </tspan>DATA &amp; SQL<tspan fill="#E06C3A">  ·  </tspan>BI<tspan fill="#E06C3A">  ·  </tspan>FULL-STACK</text>
-  <rect x="748" y="276" width="160" height="2" rx="1" fill="#E06C3A" opacity="0.85"/>
+  <!-- Bottom Widget: FOCUS ALLOCATION BAR -->
+  <rect x="726" y="236" width="420" height="78" rx="14" fill="#13161E" stroke="#232733" stroke-width="1"/>
+  <text class="mono" x="748" y="257" font-size="9.5" font-weight="600" fill="#677082" letter-spacing="0.8">FOCUS ALLOCATION</text>
+  <text class="mono" x="1124" y="257" font-size="9.2" fill="#F8B287" text-anchor="end">shipped work</text>
+  <!-- Segmented bar (total width 376) -->
+  <rect x="748" y="268" width="148" height="8" rx="3" fill="#E87A45"/>
+  <rect x="900" y="268" width="110" height="8" rx="3" fill="#7C96B8"/>
+  <rect x="1014" y="268" width="72" height="8" rx="3" fill="#F8B287"/>
+  <rect x="1090" y="268" width="34" height="8" rx="3" fill="#1C202A"/>
+  <g class="mono" font-size="9.2" fill="#9AA2B2">
+    <circle cx="752" cy="295" r="3" fill="#E87A45"/><text x="760" y="298">AI / RAG 40%</text>
+    <circle cx="852" cy="295" r="3" fill="#7C96B8"/><text x="860" y="298">Data 30%</text>
+    <circle cx="932" cy="295" r="3" fill="#F8B287"/><text x="940" y="298">Web 20%</text>
+    <circle cx="1008" cy="295" r="3" fill="#677082"/><text x="1016" y="298">ML Math 10%</text>
+  </g>
 </svg>

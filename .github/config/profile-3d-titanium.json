@@ -1,0 +1,36 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-titanium-dark.svg",
+    "backgroundColor": "#07080B",
+    "foregroundColor": "#F5F6F8",
+    "strongColor": "#E87A45",
+    "weakColor": "#677082",
+    "radarColor": "#E87A45",
+    "growingAnimation": true,
+    "contribColors": [
+      "#161922",
+      "#3B2318",
+      "#783B1F",
+      "#C45A28",
+      "#FF8F4C"
+    ]
+  },
+  {
+    "type": "normal",
+    "fileName": "profile-titanium-light.svg",
+    "backgroundColor": "#FFFFFF",
+    "foregroundColor": "#0F1218",
+    "strongColor": "#C45424",
+    "weakColor": "#727B8C",
+    "radarColor": "#C45424",
+    "growingAnimation": true,
+    "contribColors": [
+      "#ECEEF2",
+      "#F7D8C6",
+      "#E9A37B",
+      "#D46936",
+      "#963714"
+    ]
+  }
+]
