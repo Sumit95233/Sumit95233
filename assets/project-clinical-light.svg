@@ -1,59 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="584" height="252" viewBox="0 0 584 252" role="img" aria-label="Clinical Risk AI">
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="244" viewBox="0 0 584 244" role="img" aria-label="Clinical Risk AI">
   <defs>
-    <linearGradient id="bg_cll" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFF8F9"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
+    <linearGradient id="pcBg_cll" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAFAFB"/>
     </linearGradient>
-    <linearGradient id="top_cll" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#C8102E"/>
-      <stop offset="100%" stop-color="#C2410C"/>
+    <linearGradient id="pcTop_cll" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C25528" stop-opacity="0.85"/>
+      <stop offset="48%" stop-color="#C25528" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C25528" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="glow_cll" cx="88%" cy="14%" r="60%">
-      <stop offset="0%" stop-color="#C8102E" stop-opacity="0.13"/>
-      <stop offset="100%" stop-color="#C8102E" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="clip_cll">
-      <rect x="2" y="2" width="580" height="248" rx="18"/>
+    <clipPath id="pcClip_cll">
+      <rect x="2" y="2" width="580" height="240" rx="14"/>
     </clipPath>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .ecg { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ecgDraw_cll 2.6s ease-in-out infinite; }
-      @keyframes ecgDraw_cll { 0% { stroke-dashoffset: 280; opacity: 0.35; } 52% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.35; } }
-      .pdot { animation: pd_cll 1.9s ease-in-out infinite; }
-      @keyframes pd_cll { 0%, 100% { opacity: 1; } 50% { opacity: 0.32; } }
-      .wire { stroke-dasharray: 4 4; animation: wf_cll 2.0s linear infinite; }
+      .ecg { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ecgDraw_cll 3.2s ease-in-out infinite; }
+      @keyframes ecgDraw_cll { 0% { stroke-dashoffset: 280; opacity: 0.35; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.35; } }
+      .wire { stroke-dasharray: 4 4; animation: wf_cll 2.6s linear infinite; }
       @keyframes wf_cll { to { stroke-dashoffset: -16; } }
-      .ring { stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: rg_cll 2.6s ease-in-out infinite alternate; }
-      @keyframes rg_cll { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
+      .pdot { animation: pd_cll 2.6s ease-in-out infinite; }
+      @keyframes pd_cll { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+      .ring { stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: rg_cll 2.8s ease-in-out infinite alternate; }
+      @keyframes rg_cll { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
     </style>
   </defs>
 
-  <g clip-path="url(#clip_cll)">
-    <rect x="2" y="2" width="580" height="248" fill="url(#bg_cll)"/>
-    <rect x="2" y="2" width="580" height="248" fill="url(#glow_cll)"/>
-    <rect x="2" y="2" width="580" height="3.2" fill="url(#top_cll)"/>
+  <g clip-path="url(#pcClip_cll)">
+    <rect x="2" y="2" width="580" height="240" fill="url(#pcBg_cll)"/>
+    <rect x="2" y="2" width="580" height="2" fill="url(#pcTop_cll)"/>
   </g>
-  <rect x="2" y="2" width="580" height="248" rx="18" fill="none" stroke="#E6B4BF" stroke-width="1.25"/>
-  <g fill="none" stroke="#C8102E" stroke-width="1.6" stroke-linecap="square" opacity="0.3"><path d="M 14 22 L 14 14 L 22 14"/><path d="M 562 14 L 570 14 L 570 22"/><path d="M 14 230 L 14 238 L 22 238"/><path d="M 562 238 L 570 238 L 570 230"/></g>
+  <rect x="2" y="2" width="580" height="240" rx="14" fill="none" stroke="#E4E4E7" stroke-width="1"/>
 
-  <!-- Top pill + category index -->
-  <rect x="26" y="22" width="174" height="22" rx="11" fill="#FCE8EC" stroke="#C8102E" stroke-opacity="0.52" stroke-width="0.95"/>
-  <circle class="pdot" cx="38" cy="33" r="3.3" fill="#C8102E"/>
-  <text class="mono" x="48" y="36.5" font-size="9.4" font-weight="700" fill="#7F0D22" letter-spacing="0.4">LIVE · VERCEL + RAILWAY</text>
-  <text class="mono" x="558" y="36.5" font-size="9.5" font-weight="700" fill="#8C5B66" text-anchor="end">01 / HEALTH AI</text>
+  <!-- Eyebrow row -->
+  <circle class="pdot" cx="30" cy="30" r="3.1" fill="#16A34A"/>
+  <text class="mono" x="40" y="33.5" font-size="9.4" font-weight="600" fill="#52525B" letter-spacing="0.55">LIVE · VERCEL + RAILWAY</text>
+  <text class="mono" x="558" y="33.5" font-size="9.4" font-weight="500" fill="#71717A" text-anchor="end">01 / HEALTH AI</text>
 
   <!-- Title & description -->
-  <text class="sans" x="26" y="76" font-size="25.5" font-weight="800" fill="#1A050A" letter-spacing="-0.5">Clinical Risk AI</text>
-  <text class="sans" x="26" y="97" font-size="12.5" fill="#5C2F39">Voice-first multi-disease risk prediction &amp; multimodal</text>
-  <text class="sans" x="26" y="115" font-size="12.5" fill="#5C2F39">lab report triage with family health vault in 45+ languages.</text>
+  <text class="sans" x="26" y="70" font-size="24" font-weight="700" fill="#111215" letter-spacing="-0.55">Clinical Risk AI</text>
+  <text class="sans" x="26" y="92" font-size="12.5" fill="#52525B">Voice-first multi-disease risk prediction &amp; multimodal</text>
+  <text class="sans" x="26" y="110" font-size="12.5" fill="#52525B">lab report triage with family health vault in 45+ languages.</text>
 
-  <!-- Embedded bespoke telemetry panel -->
-  <rect x="26" y="131" width="532" height="58" rx="11" fill="#FFFFFF" stroke="#F1CDD4" stroke-width="1"/>
-  <polyline points="42,160 76,160 88,151 98,169 112,139 126,177 139,155 150,160 188,160 200,152 210,167 222,141 235,175 248,160 292,160" fill="none" stroke="#F2D5DC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><polyline class="ecg" points="42,160 76,160 88,151 98,169 112,139 126,177 139,155 150,160 188,160 200,152 210,167 222,141 235,175 248,160 292,160" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="308" y1="141" x2="308" y2="179" stroke="#F1CDD4" stroke-width="1"/><text class="mono" x="326" y="155" font-size="14" font-weight="800" fill="#1A050A">45+</text><text class="mono" x="326" y="170" font-size="8.8" fill="#8C5B66">LANGS</text><text class="mono" x="394" y="155" font-size="14" font-weight="800" fill="#C2410C">SHAP</text><text class="mono" x="394" y="170" font-size="8.8" fill="#8C5B66">EXPLAIN</text><text class="mono" x="472" y="155" font-size="14" font-weight="800" fill="#C8102E">24/7</text><text class="mono" x="472" y="170" font-size="8.8" fill="#8C5B66">ALWAYS-ON</text>
+  <!-- Embedded telemetry panel -->
+  <rect x="26" y="126" width="532" height="58" rx="9" fill="#F6F6F7" stroke="#ECECEF" stroke-width="1"/>
+  <polyline points="42,155 76,155 88,147 98,163 112,135 126,171 139,151 150,155 188,155 200,148 210,161 222,137 235,169 248,155 292,155" fill="none" stroke="#E4E4E7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline class="ecg" points="42,155 76,155 88,147 98,163 112,135 126,171 139,151 150,155 188,155 200,148 210,161 222,137 235,169 248,155 292,155" fill="none" stroke="#C25528" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="310" y1="136" x2="310" y2="174" stroke="#ECECEF" stroke-width="1"/><text class="mono" x="328" y="150" font-size="13.5" font-weight="700" fill="#111215">45+</text><text class="mono" x="328" y="165" font-size="8.7" fill="#71717A">LANGS</text><text class="mono" x="396" y="150" font-size="13.5" font-weight="700" fill="#C25528">SHAP</text><text class="mono" x="396" y="165" font-size="8.7" fill="#71717A">EXPLAIN</text><text class="mono" x="472" y="150" font-size="13.5" font-weight="700" fill="#111215">24/7</text><text class="mono" x="472" y="165" font-size="8.7" fill="#71717A">ALWAYS-ON</text>
 
   <!-- Divider & footer pills -->
-  <line x1="26" y1="203" x2="558" y2="203" stroke="#F1CDD4" stroke-width="0.95"/>
-  <rect x="26.0" y="213.0" width="65.5" height="21" rx="6" fill="#FCE8EC" stroke="#E5A5B2" stroke-width="0.9"/><text class="mono" x="58.8" y="226.8" font-size="9.5" font-weight="600" fill="#1A050A" text-anchor="middle">React 19</text><rect x="97.5" y="213.0" width="59.6" height="21" rx="6" fill="#FCE8EC" stroke="#E5A5B2" stroke-width="0.9"/><text class="mono" x="127.3" y="226.8" font-size="9.5" font-weight="600" fill="#1A050A" text-anchor="middle">FastAPI</text><rect x="163.1" y="213.0" width="59.6" height="21" rx="6" fill="#FCE8EC" stroke="#E5A5B2" stroke-width="0.9"/><text class="mono" x="192.8" y="226.8" font-size="9.5" font-weight="600" fill="#1A050A" text-anchor="middle">XGBoost</text><rect x="228.6" y="213.0" width="65.5" height="21" rx="6" fill="#FCE8EC" stroke="#E5A5B2" stroke-width="0.9"/><text class="mono" x="261.4" y="226.8" font-size="9.5" font-weight="600" fill="#1A050A" text-anchor="middle">LightGBM</text><rect x="300.1" y="213.0" width="53.6" height="21" rx="6" fill="#FCE8EC" stroke="#E5A5B2" stroke-width="0.9"/><text class="mono" x="326.9" y="226.8" font-size="9.5" font-weight="600" fill="#1A050A" text-anchor="middle">Gemini</text>
-  <text class="mono" x="558" y="227" font-size="10.8" font-weight="800" fill="#C8102E" text-anchor="end">Launch App ↗</text>
+  <line x1="26" y1="198" x2="558" y2="198" stroke="#ECECEF" stroke-width="1"/>
+  <rect x="26.0" y="208.0" width="64.2" height="21" rx="5.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="0.9"/><text class="mono" x="58.1" y="221.7" font-size="9.4" font-weight="500" fill="#27272A" text-anchor="middle">React 19</text><rect x="96.2" y="208.0" width="58.5" height="21" rx="5.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="0.9"/><text class="mono" x="125.5" y="221.7" font-size="9.4" font-weight="500" fill="#27272A" text-anchor="middle">FastAPI</text><rect x="160.7" y="208.0" width="58.5" height="21" rx="5.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="0.9"/><text class="mono" x="189.9" y="221.7" font-size="9.4" font-weight="500" fill="#27272A" text-anchor="middle">XGBoost</text><rect x="225.2" y="208.0" width="64.2" height="21" rx="5.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="0.9"/><text class="mono" x="257.3" y="221.7" font-size="9.4" font-weight="500" fill="#27272A" text-anchor="middle">LightGBM</text><rect x="295.4" y="208.0" width="52.7" height="21" rx="5.5" fill="#F4F4F5" stroke="#E4E4E7" stroke-width="0.9"/><text class="mono" x="321.8" y="221.7" font-size="9.4" font-weight="500" fill="#27272A" text-anchor="middle">Gemini</text>
+  <text class="mono" x="558" y="222" font-size="10.4" font-weight="600" fill="#C25528" text-anchor="end">Open ↗</text>
 </svg>

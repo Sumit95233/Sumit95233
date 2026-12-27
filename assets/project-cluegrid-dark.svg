@@ -1,59 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="584" height="252" viewBox="0 0 584 252" role="img" aria-label="ClueGrid">
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="244" viewBox="0 0 584 244" role="img" aria-label="ClueGrid">
   <defs>
-    <linearGradient id="bg_cgd" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060103"/>
-      <stop offset="100%" stop-color="#140408"/>
+    <linearGradient id="pcBg_cgd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111215"/>
+      <stop offset="100%" stop-color="#111216"/>
     </linearGradient>
-    <linearGradient id="top_cgd" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF6B35"/>
-      <stop offset="100%" stop-color="#FF1744"/>
+    <linearGradient id="pcTop_cgd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E06C3A" stop-opacity="0.85"/>
+      <stop offset="48%" stop-color="#E06C3A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E06C3A" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="glow_cgd" cx="88%" cy="14%" r="60%">
-      <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#FF6B35" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="clip_cgd">
-      <rect x="2" y="2" width="580" height="248" rx="18"/>
+    <clipPath id="pcClip_cgd">
+      <rect x="2" y="2" width="580" height="240" rx="14"/>
     </clipPath>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .ecg { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ecgDraw_cgd 2.6s ease-in-out infinite; }
-      @keyframes ecgDraw_cgd { 0% { stroke-dashoffset: 280; opacity: 0.35; } 52% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.35; } }
-      .pdot { animation: pd_cgd 1.9s ease-in-out infinite; }
-      @keyframes pd_cgd { 0%, 100% { opacity: 1; } 50% { opacity: 0.32; } }
-      .wire { stroke-dasharray: 4 4; animation: wf_cgd 2.0s linear infinite; }
+      .ecg { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ecgDraw_cgd 3.2s ease-in-out infinite; }
+      @keyframes ecgDraw_cgd { 0% { stroke-dashoffset: 280; opacity: 0.35; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.35; } }
+      .wire { stroke-dasharray: 4 4; animation: wf_cgd 2.6s linear infinite; }
       @keyframes wf_cgd { to { stroke-dashoffset: -16; } }
-      .ring { stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: rg_cgd 2.6s ease-in-out infinite alternate; }
-      @keyframes rg_cgd { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
+      .pdot { animation: pd_cgd 2.6s ease-in-out infinite; }
+      @keyframes pd_cgd { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+      .ring { stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: rg_cgd 2.8s ease-in-out infinite alternate; }
+      @keyframes rg_cgd { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
     </style>
   </defs>
 
-  <g clip-path="url(#clip_cgd)">
-    <rect x="2" y="2" width="580" height="248" fill="url(#bg_cgd)"/>
-    <rect x="2" y="2" width="580" height="248" fill="url(#glow_cgd)"/>
-    <rect x="2" y="2" width="580" height="3.2" fill="url(#top_cgd)"/>
+  <g clip-path="url(#pcClip_cgd)">
+    <rect x="2" y="2" width="580" height="240" fill="url(#pcBg_cgd)"/>
+    <rect x="2" y="2" width="580" height="2" fill="url(#pcTop_cgd)"/>
   </g>
-  <rect x="2" y="2" width="580" height="248" rx="18" fill="none" stroke="#3B111C" stroke-width="1.25"/>
-  <g fill="none" stroke="#FF6B35" stroke-width="1.6" stroke-linecap="square" opacity="0.3"><path d="M 14 22 L 14 14 L 22 14"/><path d="M 562 14 L 570 14 L 570 22"/><path d="M 14 230 L 14 238 L 22 238"/><path d="M 562 238 L 570 238 L 570 230"/></g>
+  <rect x="2" y="2" width="580" height="240" rx="14" fill="none" stroke="#262830" stroke-width="1"/>
 
-  <!-- Top pill + category index -->
-  <rect x="26" y="22" width="162" height="22" rx="11" fill="#1D050B" stroke="#FF6B35" stroke-opacity="0.52" stroke-width="0.95"/>
-  <circle class="pdot" cx="38" cy="33" r="3.3" fill="#FF6B35"/>
-  <text class="mono" x="48" y="36.5" font-size="9.4" font-weight="700" fill="#FFE4E6" letter-spacing="0.4">MULTI-MODAL GRAPHRAG</text>
-  <text class="mono" x="558" y="36.5" font-size="9.5" font-weight="700" fill="#8A626A" text-anchor="end">03 / FRAUD AI</text>
+  <!-- Eyebrow row -->
+  <circle class="pdot" cx="30" cy="30" r="3.1" fill="#E06C3A"/>
+  <text class="mono" x="40" y="33.5" font-size="9.4" font-weight="600" fill="#A1A1AA" letter-spacing="0.55">MULTI-MODAL GRAPHRAG</text>
+  <text class="mono" x="558" y="33.5" font-size="9.4" font-weight="500" fill="#71717A" text-anchor="end">03 / FRAUD AI</text>
 
   <!-- Title & description -->
-  <text class="sans" x="26" y="76" font-size="25.5" font-weight="800" fill="#FFF4F5" letter-spacing="-0.5">ClueGrid</text>
-  <text class="sans" x="26" y="97" font-size="12.5" fill="#C8A4AB">Evidence-native fraud &amp; contradiction detective fusing</text>
-  <text class="sans" x="26" y="115" font-size="12.5" fill="#C8A4AB">Neo4j graphs, Qdrant vectors, DuckDB SQL &amp; LangGraph.</text>
+  <text class="sans" x="26" y="70" font-size="24" font-weight="700" fill="#F4F4F5" letter-spacing="-0.55">ClueGrid</text>
+  <text class="sans" x="26" y="92" font-size="12.5" fill="#A1A1AA">Evidence-native fraud &amp; contradiction detective fusing</text>
+  <text class="sans" x="26" y="110" font-size="12.5" fill="#A1A1AA">Neo4j graphs, Qdrant vectors, DuckDB SQL &amp; LangGraph.</text>
 
-  <!-- Embedded bespoke telemetry panel -->
-  <rect x="26" y="131" width="532" height="58" rx="11" fill="#0E0306" stroke="#2A0A12" stroke-width="1"/>
-  <g stroke-width="1.4" fill="none"><line x1="88" y1="146.5" x2="159" y2="157" stroke="#24080F"/><line x1="88" y1="146.5" x2="159" y2="157" stroke="#FF1744" class="wire"/><line x1="88" y1="173.5" x2="159" y2="163" stroke="#24080F"/><line x1="88" y1="173.5" x2="159" y2="163" stroke="#FF6B35" class="wire"/><line x1="248" y1="146.5" x2="197" y2="157" stroke="#24080F"/><line x1="248" y1="146.5" x2="197" y2="157" stroke="#FF6B35" class="wire"/><line x1="248" y1="173.5" x2="197" y2="163" stroke="#24080F"/><line x1="248" y1="173.5" x2="197" y2="163" stroke="#FF1744" class="wire"/></g><rect x="42" y="138" width="46" height="17" rx="5" fill="#18050A" stroke="#FF1744" stroke-width="0.95"/><text class="mono" x="65" y="149.8" font-size="8.4" font-weight="700" fill="#FFF4F5" text-anchor="middle">PDF</text><rect x="42" y="165" width="46" height="17" rx="5" fill="#18050A" stroke="#FF6B35" stroke-width="0.95"/><text class="mono" x="65" y="176.8" font-size="8.4" font-weight="700" fill="#FFF4F5" text-anchor="middle">AUDIO</text><rect x="248" y="138" width="46" height="17" rx="5" fill="#18050A" stroke="#FF6B35" stroke-width="0.95"/><text class="mono" x="271" y="149.8" font-size="8.4" font-weight="700" fill="#FFF4F5" text-anchor="middle">BANK</text><rect x="248" y="165" width="46" height="17" rx="5" fill="#18050A" stroke="#FF1744" stroke-width="0.95"/><text class="mono" x="271" y="176.8" font-size="8.4" font-weight="700" fill="#FFF4F5" text-anchor="middle">CHAT</text><circle cx="178" cy="160" r="19" fill="#18050A" stroke="url(#top_cgd)" stroke-width="2.1"/><text class="mono" x="178" y="163" font-size="7.9" font-weight="800" fill="#FF1744" text-anchor="middle">GRAPH</text><line x1="312" y1="141" x2="312" y2="179" stroke="#2A0A12" stroke-width="1"/><text class="mono" x="330" y="155" font-size="14" font-weight="800" fill="#FF1744">6+</text><text class="mono" x="330" y="170" font-size="8.8" fill="#8A626A">SOURCES</text><text class="mono" x="404" y="155" font-size="14" font-weight="800" fill="#FF6B35">SQL</text><text class="mono" x="404" y="170" font-size="8.8" fill="#8A626A">DUCKDB</text><text class="mono" x="470" y="155" font-size="14" font-weight="800" fill="#FFF4F5">NEO4J</text><text class="mono" x="470" y="170" font-size="8.8" fill="#8A626A">AGENT</text>
+  <!-- Embedded telemetry panel -->
+  <rect x="26" y="126" width="532" height="58" rx="9" fill="#0B0C0E" stroke="#1C1E24" stroke-width="1"/>
+  <g stroke-width="1.3" fill="none"><line x1="88" y1="141.5" x2="159" y2="152" stroke="#22242B"/><line x1="88" y1="141.5" x2="159" y2="152" stroke="#E06C3A" class="wire"/><line x1="88" y1="168.5" x2="159" y2="158" stroke="#22242B"/><line x1="88" y1="168.5" x2="159" y2="158" stroke="#71717A" class="wire"/><line x1="248" y1="141.5" x2="197" y2="152" stroke="#22242B"/><line x1="248" y1="141.5" x2="197" y2="152" stroke="#71717A" class="wire"/><line x1="248" y1="168.5" x2="197" y2="158" stroke="#22242B"/><line x1="248" y1="168.5" x2="197" y2="158" stroke="#E06C3A" class="wire"/></g><rect x="42" y="133" width="46" height="17" rx="4.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="65" y="144.7" font-size="8.3" font-weight="600" fill="#D4D4D8" text-anchor="middle">PDF</text><rect x="42" y="160" width="46" height="17" rx="4.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="65" y="171.7" font-size="8.3" font-weight="600" fill="#D4D4D8" text-anchor="middle">AUDIO</text><rect x="248" y="133" width="46" height="17" rx="4.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="271" y="144.7" font-size="8.3" font-weight="600" fill="#D4D4D8" text-anchor="middle">BANK</text><rect x="248" y="160" width="46" height="17" rx="4.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="271" y="171.7" font-size="8.3" font-weight="600" fill="#D4D4D8" text-anchor="middle">CHAT</text><circle cx="178" cy="155" r="19" fill="#1D1512" stroke="#E06C3A" stroke-width="1.6"/><text class="mono" x="178" y="158" font-size="7.8" font-weight="700" fill="#E06C3A" text-anchor="middle">GRAPH</text><line x1="312" y1="136" x2="312" y2="174" stroke="#1C1E24" stroke-width="1"/><text class="mono" x="330" y="150" font-size="13.5" font-weight="700" fill="#E06C3A">6+</text><text class="mono" x="330" y="165" font-size="8.7" fill="#71717A">SOURCES</text><text class="mono" x="404" y="150" font-size="13.5" font-weight="700" fill="#F4F4F5">SQL</text><text class="mono" x="404" y="165" font-size="8.7" fill="#71717A">DUCKDB</text><text class="mono" x="470" y="150" font-size="13.5" font-weight="700" fill="#F4F4F5">NEO4J</text><text class="mono" x="470" y="165" font-size="8.7" fill="#71717A">AGENT</text>
 
   <!-- Divider & footer pills -->
-  <line x1="26" y1="203" x2="558" y2="203" stroke="#2A0A12" stroke-width="0.95"/>
-  <rect x="26.0" y="213.0" width="71.4" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="61.7" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">LangGraph</text><rect x="103.4" y="213.0" width="47.7" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="127.3" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">Neo4j</text><rect x="157.1" y="213.0" width="53.6" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="183.9" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">Qdrant</text><rect x="216.8" y="213.0" width="53.6" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="243.6" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">DuckDB</text><rect x="276.4" y="213.0" width="44.0" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="298.4" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">TS</text>
-  <text class="mono" x="558" y="227" font-size="10.8" font-weight="800" fill="#FF6B35" text-anchor="end">Explore Repo ↗</text>
+  <line x1="26" y1="198" x2="558" y2="198" stroke="#1C1E24" stroke-width="1"/>
+  <rect x="26.0" y="208.0" width="70.0" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="61.0" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">LangGraph</text><rect x="102.0" y="208.0" width="46.9" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="125.5" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">Neo4j</text><rect x="154.9" y="208.0" width="52.7" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="181.3" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">Qdrant</text><rect x="213.6" y="208.0" width="52.7" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="240.0" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">DuckDB</text><rect x="272.3" y="208.0" width="42.0" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="293.3" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">TS</text>
+  <text class="mono" x="558" y="222" font-size="10.4" font-weight="600" fill="#E06C3A" text-anchor="end">Repo ↗</text>
 </svg>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Blood-Obsidian / Crimson Ivory GitHub telemetry SVG cards.
+"""Generate Obsidian Carbon x Warm Copper GitHub telemetry SVG cards.
 
 Uses only the Python standard library so it runs fast inside GitHub Actions with
 zero third-party dependencies or external stats servers.
@@ -59,48 +59,48 @@ query($login: String!) {
 
 THEMES = {
     "dark": {
-        "bg0": "#060103",
-        "bg1": "#130307",
-        "card": "#0E0306",
-        "card_border": "#2E0B14",
-        "outer_border": "#3B111C",
-        "text": "#FFF4F5",
-        "sub": "#C8A4AB",
-        "muted": "#8A626A",
-        "accent0": "#FF1744",
-        "accent1": "#FF6B35",
-        "accent2": "#DC143C",
-        "bar_bg": "#24080F",
-        "grid_line": "#350C16",
-        "spark_stroke": "#FF1744",
-        "spark_top": "#FF1744",
-        "spark_top_op": "0.42",
-        "spark_bot": "#880E24",
-        "spark_bot_op": "0.02",
-        "dot_ring": "#0E0306",
-        "lang_palette": ["#FF1744", "#FF6B35", "#DC143C", "#FB7185", "#9F1239", "#6B1224"],
+        "bg0": "#0B0C0E",
+        "bg1": "#111216",
+        "card": "#111215",
+        "card_border": "#1C1E24",
+        "outer_border": "#262830",
+        "text": "#F4F4F5",
+        "sub": "#A1A1AA",
+        "muted": "#71717A",
+        "accent0": "#E06C3A",
+        "accent1": "#F4A273",
+        "accent2": "#A1A1AA",
+        "bar_bg": "#22242B",
+        "grid_line": "#22242B",
+        "spark_stroke": "#E06C3A",
+        "spark_top": "#E06C3A",
+        "spark_top_op": "0.28",
+        "spark_bot": "#E06C3A",
+        "spark_bot_op": "0.00",
+        "dot_ring": "#111215",
+        "lang_palette": ["#E06C3A", "#F4A273", "#D4D4D8", "#8A8D98", "#5A5E6A", "#3B3E47"],
     },
     "light": {
-        "bg0": "#FFF8F9",
-        "bg1": "#FFF1F3",
+        "bg0": "#FFFFFF",
+        "bg1": "#FAFAFB",
         "card": "#FFFFFF",
-        "card_border": "#F0C8D0",
-        "outer_border": "#E6B4BF",
-        "text": "#1A050A",
-        "sub": "#5C2F39",
-        "muted": "#8C5B66",
-        "accent0": "#C8102E",
-        "accent1": "#C2410C",
-        "accent2": "#9F1239",
-        "bar_bg": "#F2D5DC",
-        "grid_line": "#F0C8D0",
-        "spark_stroke": "#C8102E",
-        "spark_top": "#C8102E",
-        "spark_top_op": "0.26",
-        "spark_bot": "#9F1239",
-        "spark_bot_op": "0.02",
+        "card_border": "#ECECEF",
+        "outer_border": "#E4E4E7",
+        "text": "#111215",
+        "sub": "#52525B",
+        "muted": "#71717A",
+        "accent0": "#C25528",
+        "accent1": "#9A3F1A",
+        "accent2": "#52525B",
+        "bar_bg": "#E4E4E7",
+        "grid_line": "#E4E4E7",
+        "spark_stroke": "#C25528",
+        "spark_top": "#C25528",
+        "spark_top_op": "0.20",
+        "spark_bot": "#C25528",
+        "spark_bot_op": "0.00",
         "dot_ring": "#FFFFFF",
-        "lang_palette": ["#C8102E", "#C2410C", "#9F1239", "#E11D48", "#7F0D22", "#B45309"],
+        "lang_palette": ["#C25528", "#E08B5E", "#3F3F46", "#71717A", "#A1A1AA", "#D4D4D8"],
     },
 }
 
@@ -125,50 +125,35 @@ def fetch_github_data(username: str, token: str) -> dict:
 
 
 def format_month_year(iso_date: str) -> str:
-    d = dt.date.fromisoformat(iso_date[:10])
-    return d.strftime("%b %Y")
+    return dt.date.fromisoformat(iso_date[:10]).strftime("%b %Y")
 
 
 def format_short_date(iso_date: str) -> str:
-    d = dt.date.fromisoformat(iso_date[:10])
-    return d.strftime("%b %d, %Y")
+    return dt.date.fromisoformat(iso_date[:10]).strftime("%b %d, %Y")
 
 
 def compute_metrics(user: dict) -> dict:
     repos = user["repositories"]
-    repo_count = repos["totalCount"]
     nodes = repos["nodes"]
     total_stars = sum(n.get("stargazerCount", 0) for n in nodes)
 
     lang_bytes: dict[str, int] = {}
     for repo in nodes:
-        edges = (repo.get("languages") or {}).get("edges") or []
-        for edge in edges:
+        for edge in ((repo.get("languages") or {}).get("edges") or []):
             size = int(edge.get("size") or 0)
-            node = edge.get("node") or {}
-            name = node.get("name")
-            if not name or size <= 0:
-                continue
-            lang_bytes[name] = lang_bytes.get(name, 0) + size
+            name = (edge.get("node") or {}).get("name")
+            if name and size > 0:
+                lang_bytes[name] = lang_bytes.get(name, 0) + size
 
     total_bytes = sum(lang_bytes.values()) or 1
     top_langs = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:6]
-    languages = [
-        {"name": name, "bytes": size, "pct": size * 100.0 / total_bytes}
-        for name, size in top_langs
-    ]
+    languages = [{"name": n, "bytes": sz, "pct": sz * 100.0 / total_bytes} for n, sz in top_langs]
 
     contrib = user["contributionsCollection"]
     calendar = contrib["contributionCalendar"]
-    total_contrib = int(calendar["totalContributions"])
-    commits = int(contrib["totalCommitContributions"])
-    prs = int(contrib["totalPullRequestContributions"])
-    new_repos = int(contrib["totalRepositoryContributions"])
-
-    weeks = calendar["weeks"]
     weekly_totals: list[tuple[str, int]] = []
     all_days: list[tuple[str, int]] = []
-    for w in weeks:
+    for w in calendar["weeks"]:
         days = w["contributionDays"]
         if not days:
             continue
@@ -184,20 +169,19 @@ def compute_metrics(user: dict) -> dict:
     for _, c in all_days:
         if c > 0:
             current += 1
-            if current > longest_streak:
-                longest_streak = current
+            longest_streak = max(longest_streak, current)
         else:
             current = 0
 
     return {
         "created_at": user["createdAt"],
         "followers": int(user["followers"]["totalCount"]),
-        "repo_count": int(repo_count),
+        "repo_count": int(repos["totalCount"]),
         "total_stars": int(total_stars),
-        "total_contrib": total_contrib,
-        "commits": commits,
-        "prs": prs,
-        "new_repos": new_repos,
+        "total_contrib": int(calendar["totalContributions"]),
+        "commits": int(contrib["totalCommitContributions"]),
+        "prs": int(contrib["totalPullRequestContributions"]),
+        "new_repos": int(contrib["totalRepositoryContributions"]),
         "active_days": active_days,
         "peak_date": peak_date,
         "peak_count": peak_count,
@@ -207,36 +191,30 @@ def compute_metrics(user: dict) -> dict:
     }
 
 
-def build_sparkline_paths(weekly: list[tuple[str, int]], x0: float, y0: float, w: float, h: float) -> tuple[str, str, float, float, int, str]:
+def build_sparkline_paths(weekly: list[tuple[str, int]], x0: float, y0: float, w: float, h: float) -> tuple[str, str, float, float, int]:
     if not weekly:
-        return "", "", x0, y0 + h, 0, ""
+        return "", "", x0, y0 + h, 0
     counts = [c for _, c in weekly]
     max_val = max(max(counts), 1)
     n = len(weekly)
     step = w / max(n - 1, 1)
+    pts = [(x0 + i * step, y0 + h - (c / max_val) * (h - 6)) for i, c in enumerate(counts)]
 
-    pts: list[tuple[float, float]] = []
-    for i, c in enumerate(counts):
-        px = x0 + i * step
-        py = y0 + h - (c / max_val) * (h - 6)
-        pts.append((px, py))
-
-    line_parts = [f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"]
+    parts = [f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"]
     for i in range(1, len(pts)):
-        x_prev, y_prev = pts[i - 1]
-        x_curr, y_curr = pts[i]
-        xm = (x_prev + x_curr) / 2.0
-        line_parts.append(f"C {xm:.1f} {y_prev:.1f}, {xm:.1f} {y_curr:.1f}, {x_curr:.1f} {y_curr:.1f}")
-    line_d = " ".join(line_parts)
+        xp, yp = pts[i - 1]
+        xc, yc = pts[i]
+        xm = (xp + xc) / 2.0
+        parts.append(f"C {xm:.1f} {yp:.1f}, {xm:.1f} {yc:.1f}, {xc:.1f} {yc:.1f}")
+    line_d = " ".join(parts)
     area_d = f"{line_d} L {pts[-1][0]:.1f} {y0 + h:.1f} L {pts[0][0]:.1f} {y0 + h:.1f} Z"
-
     peak_i = max(range(n), key=lambda i: counts[i])
-    return line_d, area_d, pts[peak_i][0], pts[peak_i][1], counts[peak_i], weekly[peak_i][0]
+    return line_d, area_d, pts[peak_i][0], pts[peak_i][1], counts[peak_i]
 
 
 def render_svg(username: str, metrics: dict, theme_name: str, synced_label: str) -> str:
     t = THEMES[theme_name]
-    gid = f"{theme_name[0]}"
+    gid = f"ob{theme_name[0]}"
     palette = t["lang_palette"]
     esc_user = html.escape(username)
 
@@ -249,132 +227,101 @@ def render_svg(username: str, metrics: dict, theme_name: str, synced_label: str)
     kpis = [
         ("CONTRIBUTIONS (1Y)", str(metrics["total_contrib"]), commit_sub, t["accent0"]),
         ("PUBLIC REPOS", str(metrics["repo_count"]), repo_sub, t["accent1"]),
-        ("PEAK DAY", str(metrics["peak_count"]), peak_sub, t["accent2"]),
-        ("LONGEST STREAK", f"{metrics['longest_streak']}d", streak_sub, t["accent0"]),
+        ("PEAK DAY", str(metrics["peak_count"]), peak_sub, t["accent0"]),
+        ("LONGEST STREAK", f"{metrics['longest_streak']}d", streak_sub, t["accent2"]),
     ]
 
     kpi_svg = []
     for i, (label, val, sub, color) in enumerate(kpis):
         cx = 44 + i * (266 + 16)
         kpi_svg.append(
-            f'<rect x="{cx}" y="66" width="266" height="82" rx="12" fill="{t["card"]}" stroke="{t["card_border"]}" stroke-width="1"/>'
-            f'<rect x="{cx + 18}" y="66" width="46" height="2.6" rx="1.3" fill="{color}" opacity="0.95"/>'
-            f'<text class="mono" x="{cx + 18}" y="90" font-size="10.2" font-weight="700" fill="{t["muted"]}" letter-spacing="0.6">{html.escape(label)}</text>'
-            f'<text class="sans" x="{cx + 18}" y="120" font-size="27.5" font-weight="800" fill="{t["text"]}" letter-spacing="-0.6">{html.escape(val)}</text>'
-            f'<text class="mono" x="{cx + 18}" y="137" font-size="10.5" fill="{t["sub"]}">{html.escape(sub)}</text>'
+            f'<rect x="{cx}" y="62" width="266" height="82" rx="11" fill="{t["card"]}" stroke="{t["card_border"]}" stroke-width="1"/>'
+            f'<rect x="{cx + 18}" y="62" width="34" height="2" rx="1" fill="{color}"/>'
+            f'<text class="mono" x="{cx + 18}" y="86" font-size="9.6" font-weight="600" fill="{t["muted"]}" letter-spacing="0.55">{html.escape(label)}</text>'
+            f'<text class="sans" x="{cx + 18}" y="117" font-size="27" font-weight="700" fill="{t["text"]}" letter-spacing="-0.8">{html.escape(val)}</text>'
+            f'<text class="mono" x="{cx + 18}" y="134" font-size="10.2" fill="{t["sub"]}">{html.escape(sub)}</text>'
         )
 
-    bar_x, bar_y, bar_w, bar_h = 66, 198, 504, 10
+    bar_x, bar_y, bar_w, bar_h = 66, 194, 504, 9
     langs = metrics["languages"]
-    bar_clip_id = f"langBarClip{gid}"
+    total_pct = sum(l["pct"] for l in langs) or 1.0
     bar_segments = []
     cursor_x = float(bar_x)
-    total_pct = sum(l["pct"] for l in langs) or 1.0
     for idx, lang in enumerate(langs):
         seg_w = (lang["pct"] / total_pct) * bar_w
         if idx == len(langs) - 1:
             seg_w = (bar_x + bar_w) - cursor_x
-        color = palette[idx % len(palette)]
         bar_segments.append(
-            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{max(seg_w, 0.5):.2f}" height="{bar_h}" fill="{color}"/>'
+            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{max(seg_w, 0.5):.2f}" height="{bar_h}" fill="{palette[idx % len(palette)]}"/>'
         )
         cursor_x += seg_w
 
     legend_svg = []
     for idx, lang in enumerate(langs):
-        col = idx % 3
-        row = idx // 3
+        col, row = idx % 3, idx // 3
         lx = 66 + col * 174
-        ly = 231 + row * 21
-        color = palette[idx % len(palette)]
+        ly = 227 + row * 21
         name_display = "Jupyter" if lang["name"] == "Jupyter Notebook" else lang["name"]
-        pct_text = f"{lang['pct']:.1f}%"
         legend_svg.append(
-            f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.8" fill="{color}"/>'
-            f'<text class="sans" x="{lx + 14}" y="{ly}" font-size="11.5" font-weight="600" fill="{t["text"]}">{html.escape(name_display)}</text>'
-            f'<text class="mono" x="{lx + 154}" y="{ly}" font-size="10.8" fill="{t["muted"]}" text-anchor="end">{pct_text}</text>'
+            f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.6" fill="{palette[idx % len(palette)]}"/>'
+            f'<text class="sans" x="{lx + 14}" y="{ly}" font-size="11.2" font-weight="500" fill="{t["text"]}">{html.escape(name_display)}</text>'
+            f'<text class="mono" x="{lx + 154}" y="{ly}" font-size="10.4" fill="{t["muted"]}" text-anchor="end">{lang["pct"]:.1f}%</text>'
         )
 
     weekly = metrics["weekly"]
-    sx, sy, sw, sh = 630, 195, 504, 46
-    line_d, area_d, px, py, peak_wk_val, _ = build_sparkline_paths(weekly, sx, sy, sw, sh)
+    sx, sy, sw, sh = 630, 192, 504, 46
+    line_d, area_d, px, py, peak_wk_val = build_sparkline_paths(weekly, sx, sy, sw, sh)
     start_lbl = format_month_year(weekly[0][0]) if weekly else ""
     end_lbl = format_month_year(weekly[-1][0]) if weekly else ""
     wk_peak_lbl = f"peak week: {peak_wk_val}" if peak_wk_val else ""
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="296" viewBox="0 0 1200 296" role="img" aria-label="GitHub Telemetry for {esc_user}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" role="img" aria-label="GitHub Activity for {esc_user}">
   <defs>
     <linearGradient id="sBg{gid}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['bg0']}"/>
       <stop offset="100%" stop-color="{t['bg1']}"/>
     </linearGradient>
-    <linearGradient id="sAccent{gid}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#880E24"/>
-      <stop offset="38%" stop-color="{t['accent0']}"/>
-      <stop offset="72%" stop-color="{t['accent1']}"/>
-      <stop offset="100%" stop-color="{t['accent2']}"/>
-    </linearGradient>
-    <linearGradient id="sparkArea{gid}" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="sArea{gid}" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{t['spark_top']}" stop-opacity="{t['spark_top_op']}"/>
       <stop offset="100%" stop-color="{t['spark_bot']}" stop-opacity="{t['spark_bot_op']}"/>
     </linearGradient>
-    <radialGradient id="sGlow{gid}" cx="85%" cy="8%" r="48%">
-      <stop offset="0%" stop-color="{t['accent0']}" stop-opacity="{'0.16' if theme_name == 'dark' else '0.08'}"/>
-      <stop offset="100%" stop-color="{t['accent0']}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="sClip{gid}">
-      <rect x="12" y="10" width="1176" height="276" rx="18"/>
-    </clipPath>
-    <clipPath id="{bar_clip_id}">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
-    </clipPath>
+    <clipPath id="sClip{gid}"><rect x="12" y="10" width="1176" height="272" rx="14"/></clipPath>
+    <clipPath id="langClip{gid}"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/></clipPath>
     <style>
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }}
       .mono {{ font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
-      .pk {{ animation: pkPulse{gid} 1.8s ease-in-out infinite; }}
-      @keyframes pkPulse{gid} {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
     </style>
   </defs>
 
   <g clip-path="url(#sClip{gid})">
-    <rect x="12" y="10" width="1176" height="276" fill="url(#sBg{gid})"/>
-    <rect x="12" y="10" width="1176" height="276" fill="url(#sGlow{gid})"/>
-    <rect x="12" y="10" width="1176" height="3" fill="url(#sAccent{gid})"/>
+    <rect x="12" y="10" width="1176" height="272" fill="url(#sBg{gid})"/>
   </g>
-  <rect x="12" y="10" width="1176" height="276" rx="18" fill="none" stroke="{t['outer_border']}" stroke-width="1.2"/>
+  <rect x="12" y="10" width="1176" height="272" rx="14" fill="none" stroke="{t['outer_border']}" stroke-width="1"/>
 
-  <!-- Header -->
-  <circle class="pk" cx="50" cy="40" r="3.8" fill="{t['accent0']}"/>
-  <text class="mono" x="62" y="44" font-size="11.2" font-weight="800" fill="{t['text']}" letter-spacing="0.9">GITHUB TELEMETRY</text>
-  <text class="mono" x="200" y="44" font-size="11.2" fill="{t['muted']}">·  @{esc_user}</text>
-  <text class="mono" x="1156" y="44" font-size="10.8" fill="{t['muted']}" text-anchor="end">auto-synced {html.escape(synced_label)}</text>
+  <text class="mono" x="44" y="40" font-size="10.4" font-weight="600" fill="{t['text']}" letter-spacing="0.85">GITHUB ACTIVITY</text>
+  <text class="mono" x="172" y="40" font-size="10.4" fill="{t['muted']}">·  @{esc_user}</text>
+  <text class="mono" x="1156" y="40" font-size="10.2" fill="{t['muted']}" text-anchor="end">synced {html.escape(synced_label)}</text>
 
-  <!-- 4 KPI Bento Cards -->
   {"".join(kpi_svg)}
 
-  <!-- Bottom Split Left: Languages -->
-  <rect x="44" y="164" width="548" height="102" rx="12" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
-  <text class="mono" x="66" y="185" font-size="10.2" font-weight="700" fill="{t['muted']}" letter-spacing="0.7">TOP LANGUAGES</text>
-  <text class="mono" x="570" y="185" font-size="10.2" fill="{t['sub']}" text-anchor="end">by repository bytes</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{t['bar_bg']}"/>
-  <g clip-path="url(#{bar_clip_id})">
-    {"".join(bar_segments)}
-  </g>
+  <rect x="44" y="160" width="548" height="102" rx="11" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
+  <text class="mono" x="66" y="181" font-size="9.6" font-weight="600" fill="{t['muted']}" letter-spacing="0.65">TOP LANGUAGES</text>
+  <text class="mono" x="570" y="181" font-size="9.6" fill="{t['muted']}" text-anchor="end">by repository bytes</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{t['bar_bg']}"/>
+  <g clip-path="url(#langClip{gid})">{"".join(bar_segments)}</g>
   {"".join(legend_svg)}
 
-  <!-- Bottom Split Right: 52-Week Activity Sparkline -->
-  <rect x="608" y="164" width="548" height="102" rx="12" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
-  <text class="mono" x="630" y="185" font-size="10.2" font-weight="700" fill="{t['muted']}" letter-spacing="0.7">52-WEEK CONTRIBUTION CURVE</text>
-  <text class="mono" x="1134" y="185" font-size="10.2" font-weight="700" fill="{t['accent0']}" text-anchor="end">{html.escape(wk_peak_lbl)}</text>
-  <line x1="{sx}" y1="{sy + 6}" x2="{sx + sw}" y2="{sy + 6}" stroke="{t['grid_line']}" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.8"/>
-  <line x1="{sx}" y1="{sy + sh / 2 + 3}" x2="{sx + sw}" y2="{sy + sh / 2 + 3}" stroke="{t['grid_line']}" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.8"/>
+  <rect x="608" y="160" width="548" height="102" rx="11" fill="{t['card']}" stroke="{t['card_border']}" stroke-width="1"/>
+  <text class="mono" x="630" y="181" font-size="9.6" font-weight="600" fill="{t['muted']}" letter-spacing="0.65">52-WEEK CONTRIBUTION CURVE</text>
+  <text class="mono" x="1134" y="181" font-size="9.6" font-weight="600" fill="{t['accent0']}" text-anchor="end">{html.escape(wk_peak_lbl)}</text>
+  <line x1="{sx}" y1="{sy + 6}" x2="{sx + sw}" y2="{sy + 6}" stroke="{t['grid_line']}" stroke-width="0.9" stroke-dasharray="3 4"/>
+  <line x1="{sx}" y1="{sy + sh / 2 + 3}" x2="{sx + sw}" y2="{sy + sh / 2 + 3}" stroke="{t['grid_line']}" stroke-width="0.9" stroke-dasharray="3 4"/>
   <line x1="{sx}" y1="{sy + sh}" x2="{sx + sw}" y2="{sy + sh}" stroke="{t['grid_line']}" stroke-width="1"/>
-  <path d="{area_d}" fill="url(#sparkArea{gid})"/>
-  <path d="{line_d}" fill="none" stroke="{t['spark_stroke']}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle class="pk" cx="{px:.1f}" cy="{py:.1f}" r="7.5" fill="{t['spark_stroke']}" opacity="0.22"/>
-  <circle cx="{px:.1f}" cy="{py:.1f}" r="4.2" fill="{t['spark_stroke']}" stroke="{t['dot_ring']}" stroke-width="2"/>
-  <text class="mono" x="{sx}" y="255" font-size="10" fill="{t['muted']}">{html.escape(start_lbl)}</text>
-  <text class="mono" x="{sx + sw}" y="255" font-size="10" fill="{t['muted']}" text-anchor="end">{html.escape(end_lbl)}</text>
+  <path d="{area_d}" fill="url(#sArea{gid})"/>
+  <path d="{line_d}" fill="none" stroke="{t['spark_stroke']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="{px:.1f}" cy="{py:.1f}" r="3.8" fill="{t['spark_stroke']}" stroke="{t['dot_ring']}" stroke-width="2"/>
+  <text class="mono" x="{sx}" y="252" font-size="9.6" fill="{t['muted']}">{html.escape(start_lbl)}</text>
+  <text class="mono" x="{sx + sw}" y="252" font-size="9.6" fill="{t['muted']}" text-anchor="end">{html.escape(end_lbl)}</text>
 </svg>
 """
 
@@ -382,33 +329,26 @@ def render_svg(username: str, metrics: dict, theme_name: str, synced_label: str)
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render GitHub telemetry SVG cards.")
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "Sumit95233")
-    parser.add_argument("--input-json", help="Read GraphQL JSON response from a local file instead of calling GitHub API.")
-    parser.add_argument("--output-dir", default="assets", help="Directory where stats-dark.svg and stats-light.svg are written.")
+    parser.add_argument("--input-json", help="Read GraphQL JSON response from a local file.")
+    parser.add_argument("--output-dir", default="assets", help="Output directory.")
     args = parser.parse_args()
 
     if args.input_json:
         raw_text = Path(args.input_json).read_text(encoding="utf-8")
-        brace_idx = raw_text.find("{")
-        if brace_idx == -1:
-            raise ValueError("No JSON object found in input file.")
-        data = json.loads(raw_text[brace_idx:])
+        data = json.loads(raw_text[raw_text.find("{"):])
     else:
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         if not token:
             raise RuntimeError("Missing GITHUB_TOKEN environment variable.")
         data = fetch_github_data(args.username, token)
 
-    user = data["data"]["user"]
-    metrics = compute_metrics(user)
+    metrics = compute_metrics(data["data"]["user"])
     synced_label = dt.datetime.now(dt.timezone.utc).strftime("%b %d, %Y UTC")
-
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     for theme_name in ("dark", "light"):
-        svg = render_svg(args.username, metrics, theme_name, synced_label)
-        (out_dir / f"stats-{theme_name}.svg").write_text(svg, encoding="utf-8", newline="\n")
-
-    print(f"Generated stats cards for @{args.username}: {metrics['total_contrib']} contrib, {metrics['repo_count']} repos, peak {metrics['peak_count']}, streak {metrics['longest_streak']}d")
+        (out_dir / f"stats-{theme_name}.svg").write_text(render_svg(args.username, metrics, theme_name, synced_label), encoding="utf-8", newline="\n")
+    print(f"Generated stats cards for @{args.username}: {metrics['total_contrib']} contrib, {metrics['repo_count']} repos")
     return 0
 
 

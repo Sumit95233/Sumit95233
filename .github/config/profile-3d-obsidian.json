@@ -1,0 +1,36 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-obsidian-dark.svg",
+    "backgroundColor": "#0B0C0E",
+    "foregroundColor": "#F4F4F5",
+    "strongColor": "#E06C3A",
+    "weakColor": "#71717A",
+    "radarColor": "#E06C3A",
+    "growingAnimation": true,
+    "contribColors": [
+      "#1A1C22",
+      "#3D2418",
+      "#70371E",
+      "#B55226",
+      "#F07C43"
+    ]
+  },
+  {
+    "type": "normal",
+    "fileName": "profile-obsidian-light.svg",
+    "backgroundColor": "#FFFFFF",
+    "foregroundColor": "#111215",
+    "strongColor": "#C25528",
+    "weakColor": "#71717A",
+    "radarColor": "#C25528",
+    "growingAnimation": true,
+    "contribColors": [
+      "#EBEDF0",
+      "#F6D6C3",
+      "#E8A682",
+      "#D46D3C",
+      "#9A3B16"
+    ]
+  }
+]

@@ -1,59 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="584" height="252" viewBox="0 0 584 252" role="img" aria-label="Serve-X">
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="244" viewBox="0 0 584 244" role="img" aria-label="Serve-X">
   <defs>
-    <linearGradient id="bg_sxd" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060103"/>
-      <stop offset="100%" stop-color="#140408"/>
+    <linearGradient id="pcBg_sxd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111215"/>
+      <stop offset="100%" stop-color="#111216"/>
     </linearGradient>
-    <linearGradient id="top_sxd" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF1744"/>
-      <stop offset="100%" stop-color="#DC143C"/>
+    <linearGradient id="pcTop_sxd" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E06C3A" stop-opacity="0.85"/>
+      <stop offset="48%" stop-color="#E06C3A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#E06C3A" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="glow_sxd" cx="88%" cy="14%" r="60%">
-      <stop offset="0%" stop-color="#FF1744" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#FF1744" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="clip_sxd">
-      <rect x="2" y="2" width="580" height="248" rx="18"/>
+    <clipPath id="pcClip_sxd">
+      <rect x="2" y="2" width="580" height="240" rx="14"/>
     </clipPath>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .ecg { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ecgDraw_sxd 2.6s ease-in-out infinite; }
-      @keyframes ecgDraw_sxd { 0% { stroke-dashoffset: 280; opacity: 0.35; } 52% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.35; } }
-      .pdot { animation: pd_sxd 1.9s ease-in-out infinite; }
-      @keyframes pd_sxd { 0%, 100% { opacity: 1; } 50% { opacity: 0.32; } }
-      .wire { stroke-dasharray: 4 4; animation: wf_sxd 2.0s linear infinite; }
+      .ecg { stroke-dasharray: 280; stroke-dashoffset: 280; animation: ecgDraw_sxd 3.2s ease-in-out infinite; }
+      @keyframes ecgDraw_sxd { 0% { stroke-dashoffset: 280; opacity: 0.35; } 55% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -280; opacity: 0.35; } }
+      .wire { stroke-dasharray: 4 4; animation: wf_sxd 2.6s linear infinite; }
       @keyframes wf_sxd { to { stroke-dashoffset: -16; } }
-      .ring { stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: rg_sxd 2.6s ease-in-out infinite alternate; }
-      @keyframes rg_sxd { from { stroke-dashoffset: 10; } to { stroke-dashoffset: 0; } }
+      .pdot { animation: pd_sxd 2.6s ease-in-out infinite; }
+      @keyframes pd_sxd { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+      .ring { stroke-dasharray: 119.4; stroke-dashoffset: 0; animation: rg_sxd 2.8s ease-in-out infinite alternate; }
+      @keyframes rg_sxd { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
     </style>
   </defs>
 
-  <g clip-path="url(#clip_sxd)">
-    <rect x="2" y="2" width="580" height="248" fill="url(#bg_sxd)"/>
-    <rect x="2" y="2" width="580" height="248" fill="url(#glow_sxd)"/>
-    <rect x="2" y="2" width="580" height="3.2" fill="url(#top_sxd)"/>
+  <g clip-path="url(#pcClip_sxd)">
+    <rect x="2" y="2" width="580" height="240" fill="url(#pcBg_sxd)"/>
+    <rect x="2" y="2" width="580" height="2" fill="url(#pcTop_sxd)"/>
   </g>
-  <rect x="2" y="2" width="580" height="248" rx="18" fill="none" stroke="#3B111C" stroke-width="1.25"/>
-  <g fill="none" stroke="#FF1744" stroke-width="1.6" stroke-linecap="square" opacity="0.3"><path d="M 14 22 L 14 14 L 22 14"/><path d="M 562 14 L 570 14 L 570 22"/><path d="M 14 230 L 14 238 L 22 238"/><path d="M 562 238 L 570 238 L 570 230"/></g>
+  <rect x="2" y="2" width="580" height="240" rx="14" fill="none" stroke="#262830" stroke-width="1"/>
 
-  <!-- Top pill + category index -->
-  <rect x="26" y="22" width="168" height="22" rx="11" fill="#1D050B" stroke="#FF1744" stroke-opacity="0.52" stroke-width="0.95"/>
-  <circle class="pdot" cx="38" cy="33" r="3.3" fill="#FF1744"/>
-  <text class="mono" x="48" y="36.5" font-size="9.4" font-weight="700" fill="#FFE4E6" letter-spacing="0.4">LIVE · FULL-STACK MERN</text>
-  <text class="mono" x="558" y="36.5" font-size="9.5" font-weight="700" fill="#8A626A" text-anchor="end">04 / FINTECH</text>
+  <!-- Eyebrow row -->
+  <circle class="pdot" cx="30" cy="30" r="3.1" fill="#22C55E"/>
+  <text class="mono" x="40" y="33.5" font-size="9.4" font-weight="600" fill="#A1A1AA" letter-spacing="0.55">LIVE · FULL-STACK MERN</text>
+  <text class="mono" x="558" y="33.5" font-size="9.4" font-weight="500" fill="#71717A" text-anchor="end">04 / FINTECH</text>
 
   <!-- Title & description -->
-  <text class="sans" x="26" y="76" font-size="25.5" font-weight="800" fill="#FFF4F5" letter-spacing="-0.5">Serve-X</text>
-  <text class="sans" x="26" y="97" font-size="12.5" fill="#C8A4AB">Verified Indian NGO donation, item-matching &amp; fundraising</text>
-  <text class="sans" x="26" y="115" font-size="12.5" fill="#C8A4AB">platform with Razorpay, Leaflet maps &amp; Google OAuth.</text>
+  <text class="sans" x="26" y="70" font-size="24" font-weight="700" fill="#F4F4F5" letter-spacing="-0.55">Serve-X</text>
+  <text class="sans" x="26" y="92" font-size="12.5" fill="#A1A1AA">Verified Indian NGO donation, item-matching &amp; fundraising</text>
+  <text class="sans" x="26" y="110" font-size="12.5" fill="#A1A1AA">platform with Razorpay, Leaflet maps &amp; Google OAuth.</text>
 
-  <!-- Embedded bespoke telemetry panel -->
-  <rect x="26" y="131" width="532" height="58" rx="11" fill="#0E0306" stroke="#2A0A12" stroke-width="1"/>
-  <circle cx="72" cy="160" r="19" fill="none" stroke="#24080F" stroke-width="4.2"/><circle class="ring" cx="72" cy="160" r="19" fill="none" stroke="#FF1744" stroke-width="4.2" stroke-linecap="round" transform="rotate(-90 72 160)"/><text class="mono" x="72" y="163.5" font-size="10.2" font-weight="800" fill="#FFF4F5" text-anchor="middle">41</text><text class="sans" x="108" y="156" font-size="13" font-weight="700" fill="#FFF4F5">41 / 41 Integration Tests Passing</text><text class="mono" x="108" y="171" font-size="9.2" fill="#8A626A">Vitest · Supertest · RBAC · Webhook Idempotency</text><line x1="398" y1="141" x2="398" y2="179" stroke="#2A0A12" stroke-width="1"/><text class="mono" x="416" y="155" font-size="13" font-weight="800" fill="#FF4D6D">HMAC</text><text class="mono" x="416" y="170" font-size="8.6" fill="#8A626A">SHA-256</text><text class="mono" x="488" y="155" font-size="13" font-weight="800" fill="#FF6B35">80G</text><text class="mono" x="488" y="170" font-size="8.6" fill="#8A626A">RECEIPTS</text>
+  <!-- Embedded telemetry panel -->
+  <rect x="26" y="126" width="532" height="58" rx="9" fill="#0B0C0E" stroke="#1C1E24" stroke-width="1"/>
+  <circle cx="72" cy="155" r="19" fill="none" stroke="#22242B" stroke-width="3.6"/><circle class="ring" cx="72" cy="155" r="19" fill="none" stroke="#E06C3A" stroke-width="3.6" stroke-linecap="round" transform="rotate(-90 72 155)"/><text class="mono" x="72" y="158.5" font-size="10.2" font-weight="700" fill="#F4F4F5" text-anchor="middle">41</text><text class="sans" x="108" y="151" font-size="12.8" font-weight="600" fill="#F4F4F5">41 / 41 Integration Tests Passing</text><text class="mono" x="108" y="166" font-size="9.1" fill="#71717A">Vitest · Supertest · RBAC · Webhook Idempotency</text><line x1="398" y1="136" x2="398" y2="174" stroke="#1C1E24" stroke-width="1"/><text class="mono" x="416" y="150" font-size="13" font-weight="700" fill="#F4F4F5">HMAC</text><text class="mono" x="416" y="165" font-size="8.5" fill="#71717A">SHA-256</text><text class="mono" x="488" y="150" font-size="13" font-weight="700" fill="#E06C3A">80G</text><text class="mono" x="488" y="165" font-size="8.5" fill="#71717A">RECEIPTS</text>
 
   <!-- Divider & footer pills -->
-  <line x1="26" y1="203" x2="558" y2="203" stroke="#2A0A12" stroke-width="0.95"/>
-  <rect x="26.0" y="213.0" width="65.5" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="58.8" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">React 19</text><rect x="97.5" y="213.0" width="59.6" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="127.3" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">Express</text><rect x="163.1" y="213.0" width="59.6" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="192.8" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">MongoDB</text><rect x="228.6" y="213.0" width="65.5" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="261.4" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">Razorpay</text><rect x="300.1" y="213.0" width="53.6" height="21" rx="6" fill="#18050A" stroke="#4A111D" stroke-width="0.9"/><text class="mono" x="326.9" y="226.8" font-size="9.5" font-weight="600" fill="#C8A4AB" text-anchor="middle">Vitest</text>
-  <text class="mono" x="558" y="227" font-size="10.8" font-weight="800" fill="#FF1744" text-anchor="end">Launch App ↗</text>
+  <line x1="26" y1="198" x2="558" y2="198" stroke="#1C1E24" stroke-width="1"/>
+  <rect x="26.0" y="208.0" width="64.2" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="58.1" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">React 19</text><rect x="96.2" y="208.0" width="58.5" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="125.5" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">Express</text><rect x="160.7" y="208.0" width="58.5" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="189.9" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">MongoDB</text><rect x="225.2" y="208.0" width="64.2" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="257.3" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">Razorpay</text><rect x="295.4" y="208.0" width="52.7" height="21" rx="5.5" fill="#17181C" stroke="#262830" stroke-width="0.9"/><text class="mono" x="321.8" y="221.7" font-size="9.4" font-weight="500" fill="#D4D4D8" text-anchor="middle">Vitest</text>
+  <text class="mono" x="558" y="222" font-size="10.4" font-weight="600" fill="#E06C3A" text-anchor="end">Open ↗</text>
 </svg>
